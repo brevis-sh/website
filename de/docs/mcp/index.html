@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="de" data-docs="/de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#141711">
+
+<title>MCP — Dokumentation</title>
+<meta name="description" content="Die Engine als Tools für einen Agenten: Runs und Logs lesen, Daten abfragen, Endpoints aufrufen, Workflows auslösen, Events senden, per Token mit Scopes.">
+<meta name="author" content="Aretê Academy">
+<link rel="canonical" href="https://brevis.sh/de/docs/mcp/">
+<link rel="alternate" type="text/markdown" href="https://brevis.sh/de/docs/mcp/index.md">
+<link rel="alternate" hreflang="en-US" href="https://brevis.sh/docs/mcp/"><link rel="alternate" hreflang="es" href="https://brevis.sh/es/docs/mcp/"><link rel="alternate" hreflang="pt-BR" href="https://brevis.sh/pt/docs/mcp/"><link rel="alternate" hreflang="fr" href="https://brevis.sh/fr/docs/mcp/"><link rel="alternate" hreflang="de" href="https://brevis.sh/de/docs/mcp/"><link rel="alternate" hreflang="zh-CN" href="https://brevis.sh/zh/docs/mcp/"><link rel="alternate" hreflang="ja" href="https://brevis.sh/ja/docs/mcp/"><link rel="alternate" hreflang="ru" href="https://brevis.sh/ru/docs/mcp/"><link rel="alternate" hreflang="ko" href="https://brevis.sh/ko/docs/mcp/"><link rel="alternate" hreflang="hi" href="https://brevis.sh/hi/docs/mcp/"><link rel="alternate" hreflang="id" href="https://brevis.sh/id/docs/mcp/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="brevis.sh">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="hi_IN"><meta property="og:locale:alternate" content="id_ID">
+<meta property="og:title" content="MCP — Dokumentation">
+<meta property="og:description" content="Die Engine als Tools für einen Agenten: Runs und Logs lesen, Daten abfragen, Endpoints aufrufen, Workflows auslösen, Events senden, per Token mit Scopes.">
+<meta property="og:url" content="https://brevis.sh/de/docs/mcp/">
+<meta property="og:image" content="https://brevis.sh/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="brevis.sh: open source data infrastructure in Go">
+<meta property="article:modified_time" content="2026-12-09">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MCP — Dokumentation">
+<meta name="twitter:description" content="Die Engine als Tools für einen Agenten: Runs und Logs lesen, Daten abfragen, Endpoints aufrufen, Workflows auslösen, Events senden, per Token mit Scopes.">
+<meta name="twitter:image" content="https://brevis.sh/assets/og.png">
+
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="/css/styles.css?v=cbf4cb4d12">
+<link rel="stylesheet" href="/css/docs.css?v=429afea5ff">
+
+<script>document.documentElement.classList.add('js');</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://brevis.sh/de/docs/mcp/#artigo",
+      "headline": "MCP",
+      "description": "Die Engine als Tools für einen Agenten: Runs und Logs lesen, Daten abfragen, Endpoints aufrufen, Workflows auslösen, Events senden, per Token mit Scopes.",
+      "url": "https://brevis.sh/de/docs/mcp/",
+      "inLanguage": "de",
+      "dateModified": "2026-12-09",
+      "image": "https://brevis.sh/assets/og.png",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://brevis.sh/#site"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Aretê Academy"
+      },
+      "publisher": {
+        "@id": "https://areteacademy.com.br/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "brevis.sh",
+          "item": "https://brevis.sh/de/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Dokumentation",
+          "item": "https://brevis.sh/de/docs/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "MCP",
+          "item": "https://brevis.sh/de/docs/mcp/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="page-doc">
+
+<a class="skip-link" href="#content">Zum Inhalt springen</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-mark" viewBox="0 0 24 24" fill="none">
+    <!-- The breve: the Latin sign for a short syllable. brevis is scanned
+         brĕvis, so the mark is the word written as the sign that names it.
+         Kept in sync with assets/mark.svg. -->
+    <path d="M4 10.4C4 15.2 20 15.2 20 10.4" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+    <path d="M4 7h16M4 12h16M4 17h16"/>
+  </symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h15M13 6l6 6-6 6"/>
+  </symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12.5 9.5 18 20 6.5"/>
+  </symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+    <circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>
+  </symbol>
+  <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+    <path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>
+  </symbol>
+  <symbol id="i-github" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M12 1.5a10.5 10.5 0 0 0-3.32 20.47c.53.1.72-.23.72-.5v-1.8c-2.92.63-3.54-1.4-3.54-1.4-.48-1.22-1.17-1.55-1.17-1.55-.95-.65.07-.64.07-.64 1.06.07 1.62 1.09 1.62 1.09.94 1.6 2.45 1.14 3.05.87.1-.68.37-1.14.67-1.4-2.33-.27-4.78-1.17-4.78-5.2 0-1.15.41-2.09 1.08-2.82-.11-.27-.47-1.34.1-2.8 0 0 .88-.28 2.88 1.08a10.1 10.1 0 0 1 5.24 0c2-1.36 2.87-1.08 2.87-1.08.58 1.46.22 2.53.11 2.8a4.05 4.05 0 0 1 1.08 2.82c0 4.04-2.46 4.93-4.8 5.19.38.33.72.97.72 1.96v2.9c0 .28.19.61.73.5A10.5 10.5 0 0 0 12 1.5z"/>
+  </symbol>
+</svg>
+
+<header class="site-header">
+  <div class="shell header-bar">
+    <a class="brand" href="/de/">
+      <svg class="mark" aria-hidden="true"><use href="#i-mark"></use></svg>
+      <span>brevis<span class="tld">.sh</span></span>
+    </a>
+
+    <nav class="main-nav" id="nav" aria-label="Hauptnavigation">
+      <a href="/de/#ecosystem">Ökosystem</a>
+      <a href="/de/docs/">Dokumentation</a>
+      <details class="lang-dd"><summary aria-label="Sprache: Deutsch"><span>Deutsch</span></summary><ul><li><a href="/docs/mcp/" lang="en-US" hreflang="en-US">English</a></li><li><a href="/es/docs/mcp/" lang="es" hreflang="es">Español</a></li><li><a href="/pt/docs/mcp/" lang="pt-BR" hreflang="pt-BR">Português</a></li><li><a href="/fr/docs/mcp/" lang="fr" hreflang="fr">Français</a></li><li><a href="/de/docs/mcp/" lang="de" hreflang="de" aria-current="true">Deutsch</a></li><li><a href="/zh/docs/mcp/" lang="zh-CN" hreflang="zh-CN">简体中文</a></li><li><a href="/ja/docs/mcp/" lang="ja" hreflang="ja">日本語</a></li><li><a href="/ru/docs/mcp/" lang="ru" hreflang="ru">Русский</a></li><li><a href="/ko/docs/mcp/" lang="ko" hreflang="ko">한국어</a></li><li><a href="/hi/docs/mcp/" lang="hi" hreflang="hi">हिन्दी</a></li><li><a href="/id/docs/mcp/" lang="id" hreflang="id">Bahasa Indonesia</a></li></ul></details>
+      <a class="button button-secondary button-sm header-cta" href="https://github.com/brevis-sh/brevis" target="_blank" rel="noopener">
+        <svg aria-hidden="true"><use href="#i-github"></use></svg>
+        Open Source erkunden
+        <!-- The star count. js/stars.js fills it from the GitHub API and
+             unhides it; until then, and without script, the button is the
+             one above. aria-hidden: the link's name stays the label, and a
+             number read out after it would be noise, not information. -->
+        <span class="stars" data-stars="brevis-sh/brevis" hidden aria-hidden="true"><svg><use href="#i-star"></use></svg><span></span></span>
+      </a>
+    </nav>
+
+    <button class="nav-toggle" type="button" id="nav-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav">
+      <svg aria-hidden="true"><use href="#i-menu"></use></svg>
+    </button>
+  </div>
+</header>
+
+<div class="doc-shell">
+  <button class="side-toggle" type="button" id="side-toggle" aria-expanded="false" aria-controls="side">
+    <svg aria-hidden="true"><use href="#i-menu"></use></svg>
+    Dokumentationsmenü
+  </button>
+
+  <aside class="side" id="side">
+    <div class="side-inner">
+      <form class="search" role="search" onsubmit="return false">
+        <svg aria-hidden="true"><use href="#i-search"></use></svg>
+        <label class="sr-only" for="q">Dokumentation durchsuchen</label>
+        <input type="search" id="q" placeholder="Suchen…" autocomplete="off" spellcheck="false">
+      </form>
+      <div class="search-out" id="search-out" data-none="Keine Ergebnisse" hidden></div>
+      <nav class="side-nav" aria-label="Dokumentation">
+        <p class="side-group">Erste Schritte</p><ul class="side-list"><li><a href="/de/docs/ecosystem/">Ökosystem</a></li><li><a href="/de/docs/integrations/">Integrationen</a></li><li><a href="/de/docs/introduction/">Einführung</a></li><li><a href="/de/docs/installation/">Installation</a></li><li><a href="/de/docs/quickstart/">Schnellstart</a></li></ul><p class="side-group">Konzepte</p><ul class="side-list"><li><a href="/de/docs/core/">Core</a></li><li><a href="/de/docs/workflows/">Workflows</a></li><li><a href="/de/docs/scheduler-and-queue/">Scheduler und Queue</a></li><li><a href="/de/docs/pod-per-step/">Pod pro Step</a></li><li><a href="/de/docs/context/">Kontext zwischen Steps</a></li></ul><p class="side-group">Referenz</p><ul class="side-list"><li><a href="/de/docs/cli/">CLI</a></li><li><a href="/de/docs/parameters/">Parameter</a></li><li><a href="/de/docs/configuration/">Konfiguration</a></li><li><a href="/de/docs/runtime/">Step-Laufzeitumgebung</a></li></ul><p class="side-group">SDK und Bibliotheken</p><ul class="side-list"><li><a href="/de/docs/sdk/">Go-SDK</a></li><li><a href="/de/docs/libraries/">Client-Bibliotheken</a></li><li><a href="/de/docs/python/">Python</a></li></ul><p class="side-group">Betrieb</p><ul class="side-list"><li><a href="/de/docs/console/">Console</a></li><li><a href="/de/docs/kubernetes/">Kubernetes</a></li><li><a href="/de/docs/observability/">Observability</a></li><li><a href="/de/docs/white-label/">White Label</a></li><li><a href="/de/docs/mcp/" aria-current="page">MCP</a></li></ul><p class="side-group">Ingestion</p><ul class="side-list"><li><a href="/de/docs/ingestion/">Ingestion</a></li><li><a href="/de/docs/ingestion-sinks/">Ingestion-Sinks</a></li><li><a href="/de/docs/benchmarks/">Benchmarks</a></li></ul><p class="side-group">Modellierung in SQL</p><ul class="side-list"><li><a href="/de/docs/sql/">SQL</a></li></ul><p class="side-group">Das Projekt</p><ul class="side-list"><li><a href="/de/docs/philosophy/">Philosophie</a></li><li><a href="/de/docs/faq/">FAQ</a></li></ul>
+      </nav>
+    </div>
+  </aside>
+
+  <main class="doc" id="content">
+    <article class="doc-body">
+      <p class="doc-kicker">Dokumentation</p>
+      <h1>MCP</h1>
+      <p class="doc-desc">Die Engine als Tools für einen Agenten: Runs und Logs lesen, Daten abfragen, Endpoints aufrufen, Workflows auslösen, Events senden, per Token mit Scopes.</p>
+      <p>Die Engine bedient das <a href="https://modelcontextprotocol.io" target="_blank" rel="noopener">Model Context Protocol</a> auf <code>POST /mcp</code>, sodass ein Agent (Claude Code, Cursor, alles, was MCP über HTTP spricht) Brevis so liest und bedient, wie es die <a href="/de/docs/console/">Console</a> tut.</p>
+<p>Es ist eine dünne Schicht: <strong>Jedes Tool ist eine der eigenen Routen der Engine</strong>, aufgerufen als der Operator <code>mcp:&lt;token name&gt;</code>. Nichts ist zweimal implementiert, und ein Agent kann nichts tun, was die Console nicht kann.</p>
+<h2 id="three-switches">Drei Schalter<a class="anchor" href="#three-switches" aria-label="link">#</a></h2>
+<p>MCP ist aus, bis Sie es einschalten, und alle drei müssen übereinstimmen, bevor ein Agent ein Tool erreicht:</p>
+<ol><li>die Engine hat <code>BREVIS_MCP_FILE</code>, und diese Datei schaltet die <strong>Gruppe</strong> des Tools ein;</li><li>der Aufrufer legt ein <strong>MCP-Token</strong> vor, das in der Console ausgestellt wurde;</li><li>dieses Token trägt die Gruppe als einen seiner <strong>Scopes</strong>.</li></ol>
+<p>Ein Tool, das an einem davon scheitert, wird nicht aufgelistet und antwortet wie ein Tool, das nicht existiert.</p>
+<h2 id="the-groups-and-their-tools">Die Gruppen und ihre Tools<a class="anchor" href="#the-groups-and-their-tools" aria-label="link">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Gruppe</th><th>Tools</th><th>Was ein Agent damit tut</th></tr></thead><tbody><tr><td><code>workflows</code></td><td><code>list_workflows</code>, <code>get_workflow</code>, <code>get_workflow_graph</code></td><td>liest die Workflows: Zeitplan, Zustand, das veröffentlichte YAML, den Graphen</td></tr><tr><td><code>runs</code></td><td><code>list_runs</code>, <code>get_run</code>, <code>get_run_graph</code>, <code>get_run_log</code>, <code>get_overview</code>, <code>get_attention</code></td><td>liest Runs, ihre Steps, Parameter und Logs und was fehlschlägt oder verspätet ist</td></tr><tr><td><code>catalog</code></td><td><code>list_destinations</code>, <code>get_destination</code></td><td>liest jedes Ziel, wer es schreibt und ob es pünktlich ist</td></tr><tr><td><code>streams</code></td><td><code>list_streams</code>, <code>get_stream</code>, <code>list_stream_metrics</code>, <code>get_stream_metrics</code>, <code>list_loads</code>, <code>get_load</code></td><td>liest die Streams des Gateway, ihr Volumen und die Steps, die Daten laden</td></tr><tr><td><code>endpoints</code></td><td><code>list_endpoints</code>, <code>get_endpoint</code>, <code>list_endpoint_metrics</code>, <code>get_endpoint_metrics</code>, <code>endpoint_&lt;api&gt;_&lt;name&gt;</code></td><td>liest die veröffentlichten Endpoints und <strong>ruft diejenigen auf, die ein Tool sein wollten</strong></td></tr><tr><td><code>sql</code></td><td><code>sql_tree</code>, <code>sql_describe</code>, <code>sql_query</code>, <code>sql_cost</code></td><td>erkundet eine Verbindung und führt eine Anweisung über <code>brevis-sql serve</code> aus</td></tr><tr><td><code>sql_write</code></td><td>(kein eigenes Tool)</td><td>lässt <code>sql_query</code> eine Verbindung erreichen, die Schreibvorgänge annimmt</td></tr><tr><td><code>trigger</code></td><td><code>trigger_workflow</code>, <code>cancel_run</code></td><td>startet einen Run, jetzt oder für einen vergangenen Slot, und stoppt einen</td></tr><tr><td><code>schedule</code></td><td><code>pause_workflow</code>, <code>resume_workflow</code></td><td>pausiert den Zeitplan eines Workflows und setzt ihn fort</td></tr><tr><td><code>ingest</code></td><td><code>ingest_&lt;gateway&gt;_&lt;stream&gt;</code></td><td><strong>sendet Events an die Streams, die ein Tool sein wollten</strong></td></tr></tbody></table></div>
+<p>Die ersten vier Gruppen lesen nur. Ein Agent legt nie einen Workflow an und bearbeitet nie einen: Das bleibt ein Repository und <code>brevis publish</code>.</p>
+<h2 id="turn-it-on">Einschalten<a class="anchor" href="#turn-it-on" aria-label="link">#</a></h2>
+<p>Schreiben Sie die Datei und lassen Sie die Engine darauf zeigen:</p>
+<div class="code-block" data-code="# mcp.yml
+name: brevis            # the server&#x27;s name, as a client shows it
+
+instructions: |         # optional: told to the agent when it connects
+  Prefer a declared endpoint over ad-hoc SQL.
+
+tools:                  # a group that is absent is off
+  workflows: true
+  runs: true
+  catalog: true
+  streams: true
+  endpoints: false      # needs BREVIS_ENDPOINTS_URLS
+  sql: false            # needs BREVIS_SQL_SERVE_URL
+  sql_write: false      # needs sql
+  trigger: false
+  schedule: false
+  ingest: false         # needs BREVIS_GATEWAY_URLS
+
+limits:
+  max_response_bytes: 256KiB"><div class="code-head"><span class="code-lang">yaml</span><button class="code-copy" type="button" aria-label="Kopieren" data-done="Kopiert">Kopieren</button></div><pre><code><span class="t-c"># mcp.yml</span>
+<span class="t-k">name</span>: brevis            <span class="t-c"># the server's name, as a client shows it</span>
+
+<span class="t-k">instructions</span>: |         <span class="t-c"># optional: told to the agent when it connects</span>
+  Prefer a declared endpoint over ad-hoc SQL.
+
+<span class="t-k">tools</span>:                  <span class="t-c"># a group that is absent is off</span>
+  <span class="t-k">workflows</span>: <span class="t-n">true</span>
+  <span class="t-k">runs</span>: <span class="t-n">true</span>
+  <span class="t-k">catalog</span>: <span class="t-n">true</span>
+  <span class="t-k">streams</span>: <span class="t-n">true</span>
+  <span class="t-k">endpoints</span>: <span class="t-n">false</span>      <span class="t-c"># needs BREVIS_ENDPOINTS_URLS</span>
+  <span class="t-k">sql</span>: <span class="t-n">false</span>            <span class="t-c"># needs BREVIS_SQL_SERVE_URL</span>
+  <span class="t-k">sql_write</span>: <span class="t-n">false</span>      <span class="t-c"># needs sql</span>
+  <span class="t-k">trigger</span>: <span class="t-n">false</span>
+  <span class="t-k">schedule</span>: <span class="t-n">false</span>
+  <span class="t-k">ingest</span>: <span class="t-n">false</span>         <span class="t-c"># needs BREVIS_GATEWAY_URLS</span>
+
+<span class="t-k">limits</span>:
+  <span class="t-k">max_response_bytes</span>: 256KiB</code></pre></div>
+<div class="code-block" data-code="BREVIS_MCP_FILE=/etc/brevis/mcp.yml"><div class="code-head"><span class="code-lang">bash</span><button class="code-copy" type="button" aria-label="Kopieren" data-done="Kopiert">Kopieren</button></div><pre><code>BREVIS_MCP_FILE=/etc/<span class="t-k">brevis</span>/mcp.yml</code></pre></div>
+<p>Die Datei wird einmal gelesen, beim Start, und strikt: Ein unbekannter Schlüssel, eine unbekannte Gruppe oder eine Gruppe, die in dieser Engine nicht funktionieren kann, stoppt die Engine unter Nennung des Schlüssels. Ein Tippfehler in einem Schalter darf sich weder als aus noch als an lesen. Ohne <code>BREVIS_MCP_FILE</code> antwortet <code>/mcp</code> mit <code>404</code>.</p>
+<h2 id="mint-a-token">Ein Token ausstellen<a class="anchor" href="#mint-a-token" aria-label="link">#</a></h2>
+<p>In der Console, <strong>API-Token → Neuer Token → MCP</strong>: ein Name und mindestens ein Scope. Die Scopes sind die zehn Gruppennamen. Das Secret wird einmal angezeigt.</p>
+<p>Die Seite API-Token sagt, ob der MCP-Server an ist, unter welchem Namen und mit welchen Gruppen, und markiert die Scopes, deren Gruppe die Datei ausgeschaltet lässt.</p>
+<p>Ein MCP-Token wird auf derselben Seite rotiert und widerrufen wie das eines Gateway. <strong>Ein widerrufenes Token funktioniert innerhalb von 30 Sekunden nicht mehr.</strong> Eine Console-Sitzung ist kein MCP-Token, und ein MCP-Token öffnet nichts außer <code>/mcp</code>.</p>
+<h2 id="connect-a-client">Einen Client verbinden<a class="anchor" href="#connect-a-client" aria-label="link">#</a></h2>
+<p>Der Transport ist einfaches HTTP: ein <code>POST /mcp</code> pro JSON-RPC-2.0-Nachricht, mit <code>Authorization: Bearer &lt;token&gt;</code>. Es gibt keine Sitzung, keinen Stream und keinen OAuth-Ablauf, also muss einem Client der Header mitgeteilt werden.</p>
+<div class="code-block" data-code="export BREVIS_URL=https://brevis.example.com
+export BREVIS_MCP_TOKEN=...   # from the console, shown once
+
+curl -s &quot;$BREVIS_URL/mcp&quot; \
+  -H &quot;Authorization: Bearer $BREVIS_MCP_TOKEN&quot; \
+  -H &#x27;Content-Type: application/json&#x27; \
+  -d &#x27;{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;tools/list&quot;}&#x27;"><div class="code-head"><span class="code-lang">bash</span><button class="code-copy" type="button" aria-label="Kopieren" data-done="Kopiert">Kopieren</button></div><pre><code>export BREVIS_URL=https://<span class="t-k">brevis</span>.example.com
+export BREVIS_MCP_TOKEN=...   <span class="t-c"># from the console, shown once</span>
+
+<span class="t-k">curl</span> <span class="t-n">-s</span> "$BREVIS_URL/mcp" \
+  <span class="t-n">-H</span> "Authorization: Bearer $BREVIS_MCP_TOKEN" \
+  <span class="t-n">-H</span> 'Content-Type: application/json' \
+  <span class="t-n">-d</span> '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'</code></pre></div>
+<p>Claude Code:</p>
+<div class="code-block" data-code="claude mcp add --transport http brevis &quot;$BREVIS_URL/mcp&quot; \
+  --header &quot;Authorization: Bearer $BREVIS_MCP_TOKEN&quot;"><div class="code-head"><span class="code-lang">bash</span><button class="code-copy" type="button" aria-label="Kopieren" data-done="Kopiert">Kopieren</button></div><pre><code>claude mcp add <span class="t-n">--transport</span> http <span class="t-k">brevis</span> "$BREVIS_URL/mcp" \
+  <span class="t-n">--header</span> "Authorization: Bearer $BREVIS_MCP_TOKEN"</code></pre></div>
+<p>Jeder andere Client: sein Servertyp HTTP (oder „streamable HTTP“), die URL <code>&lt;console&gt;/mcp</code> und derselbe Header. Gesprochen werden die Protokollversionen <code>2025-06-18</code>, <code>2025-03-26</code> und <code>2024-11-05</code>.</p>
+<h2 id="what-a-tool-answers">Was ein Tool antwortet<a class="anchor" href="#what-a-tool-answers" aria-label="link">#</a></h2>
+<p>Das JSON, das der eigene Bildschirm der Console erhält, als Text. Keine Antwort überschreitet <code>limits.max_response_bytes</code>: Eine Liste, die es täte, wird vom Ende her gekürzt und sagt das (<code>"truncated": true</code>), sodass der Agent die nächste Seite anfordert oder den Filter verengt.</p>
+<p>Wenn die Route hinter einem Tool verweigert, trägt das Ergebnis <code>isError: true</code> und den eigenen Body der Route: Der Agent liest dieselbe Verweigerung, die ein Mensch läse.</p>
+<h2 id="sql">SQL<a class="anchor" href="#sql" aria-label="link">#</a></h2>
+<p><code>sql_query</code> führt eine Anweisung über <a href="/de/docs/sql/"><code>brevis-sql serve</code></a> aus, das die Warehouse-Zugangsdaten hält, die die Engine nicht hält. Die Engine führt die Anweisung weder aus, noch liest sie sie.</p>
+<aside class="admon admon-warning"><p class="admon-t">Über Schreibvorgänge entscheidet die Verbindung, nicht die Anweisung</p><p>Ein Token ohne <code>sql_write</code> wird von jeder Verbindung ferngehalten, die Schreibvorgänge annimmt, <strong>was immer die Anweisung sagt</strong>, ein <code>SELECT</code> eingeschlossen. Die Engine parst kein SQL, um seine Absicht zu erraten. Schreiben braucht drei Dinge: <code>sql_write</code> in der Datei eingeschaltet, <code>sql_write</code> unter den Scopes des Tokens und eine Verbindung, die ihr Operator für Schreibvorgänge geöffnet hat.</p></aside>
+<h2 id="endpoints-as-tools">Endpoints als Tools<a class="anchor" href="#endpoints-as-tools" aria-label="link">#</a></h2>
+<p>Ein Endpoint von <code>brevis-sql-api</code> ist bereits, was ein Tool ist: ein Name, typisierte Parameter, eine vorbereitete schreibgeschützte Abfrage, Grenzen und ein Cache. Er wird zu einem Tool, wenn sein Eigentümer es sagt, in seinem eigenen YAML:</p>
+<div class="code-block" data-code="endpoints:
+  - name: clicks
+    path: /v1/clicks
+    mcp:
+      description: Clicks per day for one campaign. Use it for trend questions.
+    params:
+      campaign: {type: string, max_len: 64, required: true, description: Campaign slug.}
+    sql_file: endpoints/clicks.sql"><div class="code-head"><span class="code-lang">yaml</span><button class="code-copy" type="button" aria-label="Kopieren" data-done="Kopiert">Kopieren</button></div><pre><code><span class="t-k">endpoints</span>:
+  - <span class="t-k">name</span>: clicks
+    <span class="t-k">path</span>: /v1/clicks
+    <span class="t-k">mcp</span>:
+      <span class="t-k">description</span>: Clicks per day for one campaign. Use it for trend questions.
+    <span class="t-k">params</span>:
+      <span class="t-k">campaign</span>: {type: string, max_len: 64, required: <span class="t-n">true</span>, description: Campaign slug.}
+    <span class="t-k">sql_file</span>: endpoints/clicks.sql</code></pre></div>
+<p>Das Tool ist <code>endpoint_&lt;api&gt;_&lt;name&gt;</code>, seine Argumente sind die Parameter des Endpoints, und Veröffentlichen ist alles, was es braucht: kein Neustart. Ein Endpoint ohne <code>mcp:</code>-Block ist nie ein Tool.</p>
+<p>Die Engine ruft die API mit ihrem einen Schlüssel auf (<code>BREVIS_ENDPOINTS_KEY</code>), also <strong>liest jeder Agent als der Tenant dieses Schlüssels</strong>: Ein MCP-Token wählt, welche Tools, nie welchen Tenant.</p>
+<h2 id="runs-and-schedules">Runs und Zeitpläne<a class="anchor" href="#runs-and-schedules" aria-label="link">#</a></h2>
+<p><code>trigger_workflow</code>, <code>cancel_run</code>, <code>pause_workflow</code> und <code>resume_workflow</code> sind die Routen hinter den Buttons der Console, mit ihren Verweigerungen: ein Parameter, den der Workflow nicht annimmt, ein Slot außerhalb des Cron, ein Workflow ohne Zeitplan.</p>
+<ul><li><strong>Pausieren und Fortsetzen nennen den Zustand, den sie wollen.</strong> Zweimal Pausieren pausiert einmal; keines kehrt je um.</li><li><strong>Wer es getan hat, wird festgehalten</strong> als <code>mcp:&lt;token name&gt;</code>: am Run, neben seinem Auslöser, und im Feed der Übersicht.</li><li><strong>Dem Client wird gesagt, was jedes riskiert.</strong> <code>cancel_run</code> ist als destruktiv markiert, sodass ein Client, der zuerst einen Menschen fragt, davor fragt.</li></ul>
+<h2 id="streams-as-tools">Streams als Tools<a class="anchor" href="#streams-as-tools" aria-label="link">#</a></h2>
+<p>Ein Stream eines <a href="/de/docs/ingestion/">Gateway</a> wird zu einem Tool, das schreibt, wenn sein Eigentümer es sagt:</p>
+<div class="code-block" data-code="streams:
+  - name: events
+    path: /v1/events
+    format: json
+    mcp:
+      description: Record one product event. Use it only when asked to log one.
+      input_schema:                 # optional: the shape of one event
+        type: object
+        required: [name]
+        properties:
+          name: {type: string}"><div class="code-head"><span class="code-lang">yaml</span><button class="code-copy" type="button" aria-label="Kopieren" data-done="Kopiert">Kopieren</button></div><pre><code><span class="t-k">streams</span>:
+  - <span class="t-k">name</span>: events
+    <span class="t-k">path</span>: /v1/events
+    <span class="t-k">format</span>: json
+    <span class="t-k">mcp</span>:
+      <span class="t-k">description</span>: Record one product event. Use it only when asked to log one.
+      <span class="t-k">input_schema</span>:                 <span class="t-c"># optional: the shape of one event</span>
+        <span class="t-k">type</span>: object
+        <span class="t-k">required</span>: [name]
+        <span class="t-k">properties</span>:
+          <span class="t-k">name</span>: {type: string}</code></pre></div>
+<p>Das Tool ist <code>ingest_&lt;gateway&gt;_&lt;stream&gt;</code>. Die Engine prüft jedes Event gegen <code>input_schema</code>, bevor es sie verlässt, und sendet es dann per POST an den Stream, wie es jeder Produzent tut: dieselbe Identität, derselbe Buffer und dieselbe Dead Letter.</p>
+<p>Die Engine sendet nur an die Gateways, die der Operator in <code>BREVIS_GATEWAY_URLS</code> aufgelistet hat, mit <code>BREVIS_GATEWAY_KEY</code>. Sie folgt nie einer Adresse, die ein Manifest trägt.</p>
+<h2 id="what-is-recorded">Was festgehalten wird<a class="anchor" href="#what-is-recorded" aria-label="link">#</a></h2>
+<p>Jeder Tool-Aufruf ist eine Log-Zeile (<code>mcp call</code>) mit dem Token, dem Tool, dem Ergebnis, der Dauer und den <strong>Namen</strong> der Argumente. Werte werden nicht geloggt, außer der Anweisung von <code>sql_query</code>.</p>
+<p>Anfragen werden pro Token auf dem <code>/metrics</code> der Engine gezählt, sodass die Seite eines Tokens in der Console seinen Traffic zeigt wie die eines Gateway-Tokens.</p>
+
+      <nav class="pagers" aria-label="Seiten">
+        <a class="pager pager-prev" href="/de/docs/white-label/"><span>Zurück</span><strong>White Label</strong></a>
+        <a class="pager pager-next" href="/de/docs/ingestion/"><span>Weiter</span><strong>Ingestion</strong></a>
+      </nav>
+
+      <p class="doc-edit">
+        <a href="https://github.com/brevis-sh/website/blob/master/content/de/docs/mcp.md" target="_blank" rel="noopener">Diese Seite auf GitHub bearbeiten</a>
+      </p>
+    </article>
+
+    <aside class="toc" aria-label="Auf dieser Seite">
+      <p class="toc-t">Auf dieser Seite</p>
+      <ul><li class="toc-2"><a href="#three-switches">Drei Schalter</a></li><li class="toc-2"><a href="#the-groups-and-their-tools">Die Gruppen und ihre Tools</a></li><li class="toc-2"><a href="#turn-it-on">Einschalten</a></li><li class="toc-2"><a href="#mint-a-token">Ein Token ausstellen</a></li><li class="toc-2"><a href="#connect-a-client">Einen Client verbinden</a></li><li class="toc-2"><a href="#what-a-tool-answers">Was ein Tool antwortet</a></li><li class="toc-2"><a href="#sql">SQL</a></li><li class="toc-2"><a href="#endpoints-as-tools">Endpoints als Tools</a></li><li class="toc-2"><a href="#runs-and-schedules">Runs und Zeitpläne</a></li><li class="toc-2"><a href="#streams-as-tools">Streams als Tools</a></li><li class="toc-2"><a href="#what-is-recorded">Was festgehalten wird</a></li></ul>
+    </aside>
+  </main>
+</div>
+
+
+<footer class="site-footer bg-grid">
+  <div class="shell">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/de/">
+          <svg class="mark" aria-hidden="true"><use href="#i-mark"></use></svg>
+          <span>brevis<span class="tld">.sh</span></span>
+        </a>
+        <p>Philosophie, angewandt auf Dateninfrastruktur.</p>
+      </div>
+
+      <div class="footer-col">
+        <h2>Projekt</h2>
+        <ul>
+          <li><a href="/de/#ecosystem">Ökosystem</a></li>
+          <li><a href="/de/docs/philosophy/">Prinzipien</a></li>
+          <li><a href="/de/docs/introduction/#open-code-choose-how-to-take-part">Open Source</a></li>
+          <li><a href="/de/docs/faq/">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2>Code</h2>
+        <ul>
+          <li><a href="/de/docs/">Dokumentation</a></li>
+          <li><a href="https://github.com/brevis-sh/brevis" target="_blank" rel="noopener">Repository</a></li>
+          <li><a href="https://github.com/brevis-sh/brevis/issues" target="_blank" rel="noopener">Issues</a></li>
+          <li><a href="https://areteacademy.com.br/" target="_blank" rel="noopener">Aretê Academy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>Ein Open-Source-Projekt von <a href="https://areteacademy.com.br/" target="_blank" rel="noopener">Aretê Academy</a></p>
+      <p>MIT · in Go gebaut · Go-Gopher von Renée French, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener license">CC BY 4.0</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/docs.js?v=eeab111760" defer></script>
+<script src="/js/lang.js?v=6011ef326e" defer></script>
+<script src="/js/stars.js?v=27d9f2cf08" defer></script>
+</body>
+</html>
