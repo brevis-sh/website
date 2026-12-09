@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ko" data-docs="/ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#141711">
+
+<title>MCP — 문서</title>
+<meta name="description" content="에이전트를 위한 도구로서의 엔진입니다. run과 로그를 읽고, 데이터를 조회하고, 엔드포인트를 호출하고, workflow를 트리거하고, 이벤트를 보냅니다. 모두 스코프가 있는 토큰 뒤에 있습니다.">
+<meta name="author" content="Aretê Academy">
+<link rel="canonical" href="https://brevis.sh/ko/docs/mcp/">
+<link rel="alternate" type="text/markdown" href="https://brevis.sh/ko/docs/mcp/index.md">
+<link rel="alternate" hreflang="en-US" href="https://brevis.sh/docs/mcp/"><link rel="alternate" hreflang="es" href="https://brevis.sh/es/docs/mcp/"><link rel="alternate" hreflang="pt-BR" href="https://brevis.sh/pt/docs/mcp/"><link rel="alternate" hreflang="fr" href="https://brevis.sh/fr/docs/mcp/"><link rel="alternate" hreflang="de" href="https://brevis.sh/de/docs/mcp/"><link rel="alternate" hreflang="zh-CN" href="https://brevis.sh/zh/docs/mcp/"><link rel="alternate" hreflang="ja" href="https://brevis.sh/ja/docs/mcp/"><link rel="alternate" hreflang="ru" href="https://brevis.sh/ru/docs/mcp/"><link rel="alternate" hreflang="ko" href="https://brevis.sh/ko/docs/mcp/"><link rel="alternate" hreflang="hi" href="https://brevis.sh/hi/docs/mcp/"><link rel="alternate" hreflang="id" href="https://brevis.sh/id/docs/mcp/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="brevis.sh">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="hi_IN"><meta property="og:locale:alternate" content="id_ID">
+<meta property="og:title" content="MCP — 문서">
+<meta property="og:description" content="에이전트를 위한 도구로서의 엔진입니다. run과 로그를 읽고, 데이터를 조회하고, 엔드포인트를 호출하고, workflow를 트리거하고, 이벤트를 보냅니다. 모두 스코프가 있는 토큰 뒤에 있습니다.">
+<meta property="og:url" content="https://brevis.sh/ko/docs/mcp/">
+<meta property="og:image" content="https://brevis.sh/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="brevis.sh: open source data infrastructure in Go">
+<meta property="article:modified_time" content="2026-12-09">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MCP — 문서">
+<meta name="twitter:description" content="에이전트를 위한 도구로서의 엔진입니다. run과 로그를 읽고, 데이터를 조회하고, 엔드포인트를 호출하고, workflow를 트리거하고, 이벤트를 보냅니다. 모두 스코프가 있는 토큰 뒤에 있습니다.">
+<meta name="twitter:image" content="https://brevis.sh/assets/og.png">
+
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="/css/styles.css?v=cbf4cb4d12">
+<link rel="stylesheet" href="/css/docs.css?v=429afea5ff">
+
+<script>document.documentElement.classList.add('js');</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://brevis.sh/ko/docs/mcp/#artigo",
+      "headline": "MCP",
+      "description": "에이전트를 위한 도구로서의 엔진입니다. run과 로그를 읽고, 데이터를 조회하고, 엔드포인트를 호출하고, workflow를 트리거하고, 이벤트를 보냅니다. 모두 스코프가 있는 토큰 뒤에 있습니다.",
+      "url": "https://brevis.sh/ko/docs/mcp/",
+      "inLanguage": "ko",
+      "dateModified": "2026-12-09",
+      "image": "https://brevis.sh/assets/og.png",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://brevis.sh/#site"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Aretê Academy"
+      },
+      "publisher": {
+        "@id": "https://areteacademy.com.br/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "brevis.sh",
+          "item": "https://brevis.sh/ko/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "문서",
+          "item": "https://brevis.sh/ko/docs/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "MCP",
+          "item": "https://brevis.sh/ko/docs/mcp/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="page-doc">
+
+<a class="skip-link" href="#content">본문으로 건너뛰기</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-mark" viewBox="0 0 24 24" fill="none">
+    <!-- The breve: the Latin sign for a short syllable. brevis is scanned
+         brĕvis, so the mark is the word written as the sign that names it.
+         Kept in sync with assets/mark.svg. -->
+    <path d="M4 10.4C4 15.2 20 15.2 20 10.4" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+    <path d="M4 7h16M4 12h16M4 17h16"/>
+  </symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h15M13 6l6 6-6 6"/>
+  </symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12.5 9.5 18 20 6.5"/>
+  </symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+    <circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>
+  </symbol>
+  <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+    <path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>
+  </symbol>
+  <symbol id="i-github" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M12 1.5a10.5 10.5 0 0 0-3.32 20.47c.53.1.72-.23.72-.5v-1.8c-2.92.63-3.54-1.4-3.54-1.4-.48-1.22-1.17-1.55-1.17-1.55-.95-.65.07-.64.07-.64 1.06.07 1.62 1.09 1.62 1.09.94 1.6 2.45 1.14 3.05.87.1-.68.37-1.14.67-1.4-2.33-.27-4.78-1.17-4.78-5.2 0-1.15.41-2.09 1.08-2.82-.11-.27-.47-1.34.1-2.8 0 0 .88-.28 2.88 1.08a10.1 10.1 0 0 1 5.24 0c2-1.36 2.87-1.08 2.87-1.08.58 1.46.22 2.53.11 2.8a4.05 4.05 0 0 1 1.08 2.82c0 4.04-2.46 4.93-4.8 5.19.38.33.72.97.72 1.96v2.9c0 .28.19.61.73.5A10.5 10.5 0 0 0 12 1.5z"/>
+  </symbol>
+</svg>
+
+<header class="site-header">
+  <div class="shell header-bar">
+    <a class="brand" href="/ko/">
+      <svg class="mark" aria-hidden="true"><use href="#i-mark"></use></svg>
+      <span>brevis<span class="tld">.sh</span></span>
+    </a>
+
+    <nav class="main-nav" id="nav" aria-label="주 내비게이션">
+      <a href="/ko/#ecosystem">에코시스템</a>
+      <a href="/ko/docs/">문서</a>
+      <details class="lang-dd"><summary aria-label="언어: 한국어"><span>한국어</span></summary><ul><li><a href="/docs/mcp/" lang="en-US" hreflang="en-US">English</a></li><li><a href="/es/docs/mcp/" lang="es" hreflang="es">Español</a></li><li><a href="/pt/docs/mcp/" lang="pt-BR" hreflang="pt-BR">Português</a></li><li><a href="/fr/docs/mcp/" lang="fr" hreflang="fr">Français</a></li><li><a href="/de/docs/mcp/" lang="de" hreflang="de">Deutsch</a></li><li><a href="/zh/docs/mcp/" lang="zh-CN" hreflang="zh-CN">简体中文</a></li><li><a href="/ja/docs/mcp/" lang="ja" hreflang="ja">日本語</a></li><li><a href="/ru/docs/mcp/" lang="ru" hreflang="ru">Русский</a></li><li><a href="/ko/docs/mcp/" lang="ko" hreflang="ko" aria-current="true">한국어</a></li><li><a href="/hi/docs/mcp/" lang="hi" hreflang="hi">हिन्दी</a></li><li><a href="/id/docs/mcp/" lang="id" hreflang="id">Bahasa Indonesia</a></li></ul></details>
+      <a class="button button-secondary button-sm header-cta" href="https://github.com/brevis-sh/brevis" target="_blank" rel="noopener">
+        <svg aria-hidden="true"><use href="#i-github"></use></svg>
+        오픈 소스 둘러보기
+        <!-- The star count. js/stars.js fills it from the GitHub API and
+             unhides it; until then, and without script, the button is the
+             one above. aria-hidden: the link's name stays the label, and a
+             number read out after it would be noise, not information. -->
+        <span class="stars" data-stars="brevis-sh/brevis" hidden aria-hidden="true"><svg><use href="#i-star"></use></svg><span></span></span>
+      </a>
+    </nav>
+
+    <button class="nav-toggle" type="button" id="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav">
+      <svg aria-hidden="true"><use href="#i-menu"></use></svg>
+    </button>
+  </div>
+</header>
+
+<div class="doc-shell">
+  <button class="side-toggle" type="button" id="side-toggle" aria-expanded="false" aria-controls="side">
+    <svg aria-hidden="true"><use href="#i-menu"></use></svg>
+    문서 메뉴
+  </button>
+
+  <aside class="side" id="side">
+    <div class="side-inner">
+      <form class="search" role="search" onsubmit="return false">
+        <svg aria-hidden="true"><use href="#i-search"></use></svg>
+        <label class="sr-only" for="q">문서 검색</label>
+        <input type="search" id="q" placeholder="검색…" autocomplete="off" spellcheck="false">
+      </form>
+      <div class="search-out" id="search-out" data-none="결과 없음" hidden></div>
+      <nav class="side-nav" aria-label="문서">
+        <p class="side-group">시작하기</p><ul class="side-list"><li><a href="/ko/docs/ecosystem/">에코시스템</a></li><li><a href="/ko/docs/integrations/">통합</a></li><li><a href="/ko/docs/introduction/">소개</a></li><li><a href="/ko/docs/installation/">설치</a></li><li><a href="/ko/docs/quickstart/">빠른 시작</a></li></ul><p class="side-group">개념</p><ul class="side-list"><li><a href="/ko/docs/core/">Core</a></li><li><a href="/ko/docs/workflows/">Workflows</a></li><li><a href="/ko/docs/scheduler-and-queue/">스케줄러와 큐</a></li><li><a href="/ko/docs/pod-per-step/">step당 pod 하나</a></li><li><a href="/ko/docs/context/">step 간 컨텍스트</a></li></ul><p class="side-group">레퍼런스</p><ul class="side-list"><li><a href="/ko/docs/cli/">CLI</a></li><li><a href="/ko/docs/parameters/">매개변수</a></li><li><a href="/ko/docs/configuration/">구성</a></li><li><a href="/ko/docs/runtime/">step 런타임</a></li></ul><p class="side-group">SDK와 라이브러리</p><ul class="side-list"><li><a href="/ko/docs/sdk/">Go SDK</a></li><li><a href="/ko/docs/libraries/">클라이언트 라이브러리</a></li><li><a href="/ko/docs/python/">Python</a></li></ul><p class="side-group">운영</p><ul class="side-list"><li><a href="/ko/docs/console/">Console</a></li><li><a href="/ko/docs/kubernetes/">Kubernetes</a></li><li><a href="/ko/docs/observability/">관측성</a></li><li><a href="/ko/docs/white-label/">화이트 라벨</a></li><li><a href="/ko/docs/mcp/" aria-current="page">MCP</a></li></ul><p class="side-group">수집</p><ul class="side-list"><li><a href="/ko/docs/ingestion/">수집</a></li><li><a href="/ko/docs/ingestion-sinks/">수집 sink</a></li><li><a href="/ko/docs/benchmarks/">벤치마크</a></li></ul><p class="side-group">SQL 모델링</p><ul class="side-list"><li><a href="/ko/docs/sql/">SQL</a></li></ul><p class="side-group">프로젝트</p><ul class="side-list"><li><a href="/ko/docs/philosophy/">철학</a></li><li><a href="/ko/docs/faq/">FAQ</a></li></ul>
+      </nav>
+    </div>
+  </aside>
+
+  <main class="doc" id="content">
+    <article class="doc-body">
+      <p class="doc-kicker">문서</p>
+      <h1>MCP</h1>
+      <p class="doc-desc">에이전트를 위한 도구로서의 엔진입니다. run과 로그를 읽고, 데이터를 조회하고, 엔드포인트를 호출하고, workflow를 트리거하고, 이벤트를 보냅니다. 모두 스코프가 있는 토큰 뒤에 있습니다.</p>
+      <p>엔진은 <code>POST /mcp</code>에서 <a href="https://modelcontextprotocol.io" target="_blank" rel="noopener">Model Context Protocol</a>을 제공합니다. 그래서 에이전트(Claude Code, Cursor, HTTP로 MCP를 말하는 무엇이든)는 <a href="/ko/docs/console/">Console</a>과 같은 방식으로 Brevis를 읽고 조작합니다.</p>
+<p>이것은 얇은 계층입니다. <strong>모든 도구는 엔진 자체의 라우트 중 하나</strong>이며, 운영자 <code>mcp:&lt;token name&gt;</code>으로 호출됩니다. 두 번 구현된 것은 없고, 에이전트는 Console이 할 수 없는 일을 아무것도 할 수 없습니다.</p>
+<h2 id="three-switches">스위치 세 개<a class="anchor" href="#three-switches" aria-label="link">#</a></h2>
+<p>MCP는 켜기 전까지 꺼져 있으며, 에이전트가 도구에 도달하려면 세 가지가 모두 맞아야 합니다.</p>
+<ol><li>엔진에 <code>BREVIS_MCP_FILE</code>이 있고, 그 파일이 도구의 <strong>그룹</strong>을 켭니다.</li><li>호출자가 Console에서 발급한 <strong>MCP 토큰</strong>을 제시합니다.</li><li>그 토큰이 <strong>스코프</strong> 중 하나로 그 그룹을 가집니다.</li></ol>
+<p>이 중 하나라도 충족하지 못한 도구는 목록에 나오지 않으며, 존재하지 않는 도구로 응답합니다.</p>
+<h2 id="the-groups-and-their-tools">그룹과 그 도구<a class="anchor" href="#the-groups-and-their-tools" aria-label="link">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>그룹</th><th>도구</th><th>에이전트가 그것으로 하는 일</th></tr></thead><tbody><tr><td><code>workflows</code></td><td><code>list_workflows</code>, <code>get_workflow</code>, <code>get_workflow_graph</code></td><td>workflow를 읽습니다. 스케줄, 상태, 게시된 YAML, 그래프</td></tr><tr><td><code>runs</code></td><td><code>list_runs</code>, <code>get_run</code>, <code>get_run_graph</code>, <code>get_run_log</code>, <code>get_overview</code>, <code>get_attention</code></td><td>run과 그 step, 매개변수, 로그, 그리고 무엇이 실패하거나 늦고 있는지 읽습니다</td></tr><tr><td><code>catalog</code></td><td><code>list_destinations</code>, <code>get_destination</code></td><td>모든 목적지와, 누가 거기에 쓰는지, 제때 갱신되는지 읽습니다</td></tr><tr><td><code>streams</code></td><td><code>list_streams</code>, <code>get_stream</code>, <code>list_stream_metrics</code>, <code>get_stream_metrics</code>, <code>list_loads</code>, <code>get_load</code></td><td>게이트웨이의 stream, 그 볼륨, 데이터를 적재하는 step을 읽습니다</td></tr><tr><td><code>endpoints</code></td><td><code>list_endpoints</code>, <code>get_endpoint</code>, <code>list_endpoint_metrics</code>, <code>get_endpoint_metrics</code>, <code>endpoint_&lt;api&gt;_&lt;name&gt;</code></td><td>게시된 엔드포인트를 읽고 <strong>도구가 되기를 요청한 것을 호출합니다</strong></td></tr><tr><td><code>sql</code></td><td><code>sql_tree</code>, <code>sql_describe</code>, <code>sql_query</code>, <code>sql_cost</code></td><td>연결을 탐색하고 <code>brevis-sql serve</code>를 통해 문장을 실행합니다</td></tr><tr><td><code>sql_write</code></td><td>(자체 도구 없음)</td><td><code>sql_query</code>가 쓰기를 허용하는 연결에 도달할 수 있게 합니다</td></tr><tr><td><code>trigger</code></td><td><code>trigger_workflow</code>, <code>cancel_run</code></td><td>지금 또는 과거 slot에 대해 run을 시작하고, run을 중지합니다</td></tr><tr><td><code>schedule</code></td><td><code>pause_workflow</code>, <code>resume_workflow</code></td><td>workflow의 스케줄을 일시중지하고 재개합니다</td></tr><tr><td><code>ingest</code></td><td><code>ingest_&lt;gateway&gt;_&lt;stream&gt;</code></td><td><strong>도구가 되기를 요청한 stream에 이벤트를 보냅니다</strong></td></tr></tbody></table></div>
+<p>처음 네 그룹은 읽기만 합니다. 에이전트는 workflow를 만들거나 편집하지 않습니다. 그것은 여전히 저장소와 <code>brevis publish</code>의 일입니다.</p>
+<h2 id="turn-it-on">켜기<a class="anchor" href="#turn-it-on" aria-label="link">#</a></h2>
+<p>파일을 작성하고 엔진이 그 파일을 가리키게 합니다.</p>
+<div class="code-block" data-code="# mcp.yml
+name: brevis            # the server&#x27;s name, as a client shows it
+
+instructions: |         # optional: told to the agent when it connects
+  Prefer a declared endpoint over ad-hoc SQL.
+
+tools:                  # a group that is absent is off
+  workflows: true
+  runs: true
+  catalog: true
+  streams: true
+  endpoints: false      # needs BREVIS_ENDPOINTS_URLS
+  sql: false            # needs BREVIS_SQL_SERVE_URL
+  sql_write: false      # needs sql
+  trigger: false
+  schedule: false
+  ingest: false         # needs BREVIS_GATEWAY_URLS
+
+limits:
+  max_response_bytes: 256KiB"><div class="code-head"><span class="code-lang">yaml</span><button class="code-copy" type="button" aria-label="복사" data-done="복사됨">복사</button></div><pre><code><span class="t-c"># mcp.yml</span>
+<span class="t-k">name</span>: brevis            <span class="t-c"># the server's name, as a client shows it</span>
+
+<span class="t-k">instructions</span>: |         <span class="t-c"># optional: told to the agent when it connects</span>
+  Prefer a declared endpoint over ad-hoc SQL.
+
+<span class="t-k">tools</span>:                  <span class="t-c"># a group that is absent is off</span>
+  <span class="t-k">workflows</span>: <span class="t-n">true</span>
+  <span class="t-k">runs</span>: <span class="t-n">true</span>
+  <span class="t-k">catalog</span>: <span class="t-n">true</span>
+  <span class="t-k">streams</span>: <span class="t-n">true</span>
+  <span class="t-k">endpoints</span>: <span class="t-n">false</span>      <span class="t-c"># needs BREVIS_ENDPOINTS_URLS</span>
+  <span class="t-k">sql</span>: <span class="t-n">false</span>            <span class="t-c"># needs BREVIS_SQL_SERVE_URL</span>
+  <span class="t-k">sql_write</span>: <span class="t-n">false</span>      <span class="t-c"># needs sql</span>
+  <span class="t-k">trigger</span>: <span class="t-n">false</span>
+  <span class="t-k">schedule</span>: <span class="t-n">false</span>
+  <span class="t-k">ingest</span>: <span class="t-n">false</span>         <span class="t-c"># needs BREVIS_GATEWAY_URLS</span>
+
+<span class="t-k">limits</span>:
+  <span class="t-k">max_response_bytes</span>: 256KiB</code></pre></div>
+<div class="code-block" data-code="BREVIS_MCP_FILE=/etc/brevis/mcp.yml"><div class="code-head"><span class="code-lang">bash</span><button class="code-copy" type="button" aria-label="복사" data-done="복사됨">복사</button></div><pre><code>BREVIS_MCP_FILE=/etc/<span class="t-k">brevis</span>/mcp.yml</code></pre></div>
+<p>파일은 시작할 때 한 번, 엄격하게 읽습니다. 알 수 없는 키, 알 수 없는 그룹, 또는 이 엔진에서 동작할 수 없는 그룹이 있으면 엔진은 그 키의 이름을 알리며 멈춥니다. 스위치의 오타는 꺼짐으로도 켜짐으로도 읽혀서는 안 됩니다. <code>BREVIS_MCP_FILE</code>이 없으면 <code>/mcp</code>는 <code>404</code>로 응답합니다.</p>
+<h2 id="mint-a-token">토큰 발급<a class="anchor" href="#mint-a-token" aria-label="link">#</a></h2>
+<p>Console에서 <strong>API 토큰 → 새 토큰 → MCP</strong>로 갑니다. 이름 하나와 스코프 하나 이상이 필요합니다. 스코프는 열 개의 그룹 이름입니다. 시크릿은 한 번만 표시됩니다.</p>
+<p>API 토큰 페이지는 MCP 서버가 켜져 있는지, 어떤 이름과 어떤 그룹으로 켜져 있는지 알려 주고, 파일이 그룹을 꺼 둔 스코프를 표시합니다.</p>
+<p>MCP 토큰은 게이트웨이의 토큰과 같은 페이지에서 교체하고 폐기합니다. <strong>폐기된 토큰은 30초 안에 동작을 멈춥니다.</strong> Console 세션은 MCP 토큰이 아니며, MCP 토큰은 <code>/mcp</code> 외에는 아무것도 열지 못합니다.</p>
+<h2 id="connect-a-client">클라이언트 연결<a class="anchor" href="#connect-a-client" aria-label="link">#</a></h2>
+<p>전송 방식은 일반 HTTP입니다. JSON-RPC 2.0 메시지 하나마다 <code>POST /mcp</code> 한 번이며, <code>Authorization: Bearer &lt;token&gt;</code>을 함께 보냅니다. 세션도, 스트림도, OAuth 흐름도 없으므로 클라이언트에 헤더를 알려 주어야 합니다.</p>
+<div class="code-block" data-code="export BREVIS_URL=https://brevis.example.com
+export BREVIS_MCP_TOKEN=...   # from the console, shown once
+
+curl -s &quot;$BREVIS_URL/mcp&quot; \
+  -H &quot;Authorization: Bearer $BREVIS_MCP_TOKEN&quot; \
+  -H &#x27;Content-Type: application/json&#x27; \
+  -d &#x27;{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;tools/list&quot;}&#x27;"><div class="code-head"><span class="code-lang">bash</span><button class="code-copy" type="button" aria-label="복사" data-done="복사됨">복사</button></div><pre><code>export BREVIS_URL=https://<span class="t-k">brevis</span>.example.com
+export BREVIS_MCP_TOKEN=...   <span class="t-c"># from the console, shown once</span>
+
+<span class="t-k">curl</span> <span class="t-n">-s</span> "$BREVIS_URL/mcp" \
+  <span class="t-n">-H</span> "Authorization: Bearer $BREVIS_MCP_TOKEN" \
+  <span class="t-n">-H</span> 'Content-Type: application/json' \
+  <span class="t-n">-d</span> '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'</code></pre></div>
+<p>Claude Code:</p>
+<div class="code-block" data-code="claude mcp add --transport http brevis &quot;$BREVIS_URL/mcp&quot; \
+  --header &quot;Authorization: Bearer $BREVIS_MCP_TOKEN&quot;"><div class="code-head"><span class="code-lang">bash</span><button class="code-copy" type="button" aria-label="복사" data-done="복사됨">복사</button></div><pre><code>claude mcp add <span class="t-n">--transport</span> http <span class="t-k">brevis</span> "$BREVIS_URL/mcp" \
+  <span class="t-n">--header</span> "Authorization: Bearer $BREVIS_MCP_TOKEN"</code></pre></div>
+<p>그 밖의 클라이언트에서는 HTTP(또는 "streamable HTTP") 서버 유형, URL <code>&lt;console&gt;/mcp</code>, 그리고 같은 헤더를 지정합니다. 지원하는 프로토콜 버전은 <code>2025-06-18</code>, <code>2025-03-26</code>, <code>2024-11-05</code>입니다.</p>
+<h2 id="what-a-tool-answers">도구가 응답하는 것<a class="anchor" href="#what-a-tool-answers" aria-label="link">#</a></h2>
+<p>Console 자체의 화면이 받는 JSON을 텍스트로 돌려줍니다. 어떤 응답도 <code>limits.max_response_bytes</code>를 넘지 않습니다. 넘게 될 목록은 끝에서부터 잘리고 그 사실을 알리므로(<code>"truncated": true</code>), 에이전트는 다음 페이지를 요청하거나 필터를 좁힙니다.</p>
+<p>도구 뒤의 라우트가 거부하면 결과에는 <code>isError: true</code>와 라우트 자체의 본문이 담깁니다. 에이전트는 사람이 읽을 것과 같은 거부를 읽습니다.</p>
+<h2 id="sql">SQL<a class="anchor" href="#sql" aria-label="link">#</a></h2>
+<p><code>sql_query</code>는 <a href="/ko/docs/sql/"><code>brevis-sql serve</code></a>를 통해 문장 하나를 실행하며, 이 서비스는 엔진이 갖지 않는 웨어하우스 자격 증명을 가지고 있습니다. 엔진은 문장을 실행하지도 읽지도 않습니다.</p>
+<aside class="admon admon-warning"><p class="admon-t">쓰기는 문장이 아니라 연결이 결정합니다</p><p><code>sql_write</code>가 없는 토큰은 쓰기를 허용하는 어떤 연결에도 접근할 수 없습니다. <strong>문장이 무엇이든</strong> 마찬가지이며, <code>SELECT</code>도 예외가 아닙니다. 엔진은 의도를 추측하려고 SQL을 파싱하지 않습니다. 쓰기에는 세 가지가 필요합니다. 파일에서 <code>sql_write</code>가 켜져 있고, 토큰의 스코프에 <code>sql_write</code>가 있으며, 운영자가 쓰기에 열어 둔 연결이어야 합니다.</p></aside>
+<h2 id="endpoints-as-tools">도구로서의 엔드포인트<a class="anchor" href="#endpoints-as-tools" aria-label="link">#</a></h2>
+<p><code>brevis-sql-api</code>의 엔드포인트는 이미 도구 그 자체입니다. 이름, 타입이 있는 매개변수, 준비된 읽기 전용 쿼리, 상한, 캐시가 있습니다. 소유자가 자기 YAML에서 그렇게 지정하면 도구가 됩니다.</p>
+<div class="code-block" data-code="endpoints:
+  - name: clicks
+    path: /v1/clicks
+    mcp:
+      description: Clicks per day for one campaign. Use it for trend questions.
+    params:
+      campaign: {type: string, max_len: 64, required: true, description: Campaign slug.}
+    sql_file: endpoints/clicks.sql"><div class="code-head"><span class="code-lang">yaml</span><button class="code-copy" type="button" aria-label="복사" data-done="복사됨">복사</button></div><pre><code><span class="t-k">endpoints</span>:
+  - <span class="t-k">name</span>: clicks
+    <span class="t-k">path</span>: /v1/clicks
+    <span class="t-k">mcp</span>:
+      <span class="t-k">description</span>: Clicks per day for one campaign. Use it for trend questions.
+    <span class="t-k">params</span>:
+      <span class="t-k">campaign</span>: {type: string, max_len: 64, required: <span class="t-n">true</span>, description: Campaign slug.}
+    <span class="t-k">sql_file</span>: endpoints/clicks.sql</code></pre></div>
+<p>도구는 <code>endpoint_&lt;api&gt;_&lt;name&gt;</code>이고, 그 인자는 엔드포인트의 매개변수이며, 게시만 하면 됩니다. 재시작은 필요 없습니다. <code>mcp:</code> 블록이 없는 엔드포인트는 결코 도구가 되지 않습니다.</p>
+<p>엔진은 자신의 키 하나(<code>BREVIS_ENDPOINTS_KEY</code>)로 API를 호출하므로, <strong>모든 에이전트는 그 키의 테넌트로서 읽습니다</strong>. MCP 토큰은 어떤 도구인지를 고를 뿐, 어떤 테넌트인지는 고르지 않습니다.</p>
+<h2 id="runs-and-schedules">run과 스케줄<a class="anchor" href="#runs-and-schedules" aria-label="link">#</a></h2>
+<p><code>trigger_workflow</code>, <code>cancel_run</code>, <code>pause_workflow</code>, <code>resume_workflow</code>는 Console의 버튼 뒤에 있는 라우트이며, 거부도 그대로입니다. workflow가 받지 않는 매개변수, cron에서 벗어난 slot, 스케줄이 없는 workflow는 거부됩니다.</p>
+<ul><li><strong>일시중지와 재개는 원하는 상태를 말합니다.</strong> 두 번 일시중지해도 한 번 일시중지됩니다. 어느 쪽도 상태를 뒤집지 않습니다.</li><li><strong>누가 했는지는 기록됩니다.</strong> <code>mcp:&lt;token name&gt;</code>으로, run의 트리거 옆과 개요의 피드에 남습니다.</li><li><strong>클라이언트는 각 도구의 위험을 전달받습니다.</strong> <code>cancel_run</code>은 파괴적이라고 표시되므로, 사람에게 먼저 묻는 클라이언트는 실행하기 전에 묻습니다.</li></ul>
+<h2 id="streams-as-tools">도구로서의 stream<a class="anchor" href="#streams-as-tools" aria-label="link">#</a></h2>
+<p><a href="/ko/docs/ingestion/">게이트웨이</a>의 stream은 소유자가 그렇게 지정하면 쓰기를 하는 도구가 됩니다.</p>
+<div class="code-block" data-code="streams:
+  - name: events
+    path: /v1/events
+    format: json
+    mcp:
+      description: Record one product event. Use it only when asked to log one.
+      input_schema:                 # optional: the shape of one event
+        type: object
+        required: [name]
+        properties:
+          name: {type: string}"><div class="code-head"><span class="code-lang">yaml</span><button class="code-copy" type="button" aria-label="복사" data-done="복사됨">복사</button></div><pre><code><span class="t-k">streams</span>:
+  - <span class="t-k">name</span>: events
+    <span class="t-k">path</span>: /v1/events
+    <span class="t-k">format</span>: json
+    <span class="t-k">mcp</span>:
+      <span class="t-k">description</span>: Record one product event. Use it only when asked to log one.
+      <span class="t-k">input_schema</span>:                 <span class="t-c"># optional: the shape of one event</span>
+        <span class="t-k">type</span>: object
+        <span class="t-k">required</span>: [name]
+        <span class="t-k">properties</span>:
+          <span class="t-k">name</span>: {type: string}</code></pre></div>
+<p>도구는 <code>ingest_&lt;gateway&gt;_&lt;stream&gt;</code>입니다. 엔진은 각 이벤트가 나가기 전에 <code>input_schema</code>에 맞는지 검증한 다음, 여느 프로듀서처럼 stream에 POST합니다. 아이덴티티, 버퍼, dead letter도 같습니다.</p>
+<p>엔진은 운영자가 <code>BREVIS_GATEWAY_URLS</code>에 나열한 게이트웨이에만, <code>BREVIS_GATEWAY_KEY</code>로 POST합니다. manifest에 담긴 주소는 결코 따라가지 않습니다.</p>
+<h2 id="what-is-recorded">기록되는 것<a class="anchor" href="#what-is-recorded" aria-label="link">#</a></h2>
+<p>도구 호출 하나는 로그 한 줄(<code>mcp call</code>)이 되며, 토큰, 도구, 결과, 걸린 시간, 그리고 인자의 <strong>이름</strong>이 담깁니다. 값은 로그에 남지 않으며, <code>sql_query</code>의 문장만 예외입니다.</p>
+<p>요청은 엔진의 <code>/metrics</code>에서 토큰별로 집계되므로, Console의 토큰 페이지는 게이트웨이 토큰처럼 그 트래픽을 보여 줍니다.</p>
+
+      <nav class="pagers" aria-label="페이지">
+        <a class="pager pager-prev" href="/ko/docs/white-label/"><span>이전</span><strong>화이트 라벨</strong></a>
+        <a class="pager pager-next" href="/ko/docs/ingestion/"><span>다음</span><strong>수집</strong></a>
+      </nav>
+
+      <p class="doc-edit">
+        <a href="https://github.com/brevis-sh/website/blob/master/content/ko/docs/mcp.md" target="_blank" rel="noopener">GitHub에서 이 페이지 편집</a>
+      </p>
+    </article>
+
+    <aside class="toc" aria-label="이 페이지에서">
+      <p class="toc-t">이 페이지에서</p>
+      <ul><li class="toc-2"><a href="#three-switches">스위치 세 개</a></li><li class="toc-2"><a href="#the-groups-and-their-tools">그룹과 그 도구</a></li><li class="toc-2"><a href="#turn-it-on">켜기</a></li><li class="toc-2"><a href="#mint-a-token">토큰 발급</a></li><li class="toc-2"><a href="#connect-a-client">클라이언트 연결</a></li><li class="toc-2"><a href="#what-a-tool-answers">도구가 응답하는 것</a></li><li class="toc-2"><a href="#sql">SQL</a></li><li class="toc-2"><a href="#endpoints-as-tools">도구로서의 엔드포인트</a></li><li class="toc-2"><a href="#runs-and-schedules">run과 스케줄</a></li><li class="toc-2"><a href="#streams-as-tools">도구로서의 stream</a></li><li class="toc-2"><a href="#what-is-recorded">기록되는 것</a></li></ul>
+    </aside>
+  </main>
+</div>
+
+
+<footer class="site-footer bg-grid">
+  <div class="shell">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/ko/">
+          <svg class="mark" aria-hidden="true"><use href="#i-mark"></use></svg>
+          <span>brevis<span class="tld">.sh</span></span>
+        </a>
+        <p>데이터 인프라에 적용한 철학.</p>
+      </div>
+
+      <div class="footer-col">
+        <h2>프로젝트</h2>
+        <ul>
+          <li><a href="/ko/#ecosystem">에코시스템</a></li>
+          <li><a href="/ko/docs/philosophy/">원칙</a></li>
+          <li><a href="/ko/docs/introduction/#open-code-choose-how-to-take-part">오픈 소스</a></li>
+          <li><a href="/ko/docs/faq/">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2>코드</h2>
+        <ul>
+          <li><a href="/ko/docs/">문서</a></li>
+          <li><a href="https://github.com/brevis-sh/brevis" target="_blank" rel="noopener">저장소</a></li>
+          <li><a href="https://github.com/brevis-sh/brevis/issues" target="_blank" rel="noopener">Issues</a></li>
+          <li><a href="https://areteacademy.com.br/" target="_blank" rel="noopener">Aretê Academy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>오픈 소스 프로젝트 제작: <a href="https://areteacademy.com.br/" target="_blank" rel="noopener">Aretê Academy</a></p>
+      <p>MIT · Go로 제작 · Go 고퍼: Renée French, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener license">CC BY 4.0</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/docs.js?v=eeab111760" defer></script>
+<script src="/js/lang.js?v=6011ef326e" defer></script>
+<script src="/js/stars.js?v=27d9f2cf08" defer></script>
+</body>
+</html>
