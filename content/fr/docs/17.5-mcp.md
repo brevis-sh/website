@@ -132,7 +132,9 @@ endpoints:
 
 L'outil est `endpoint_<api>_<name>`, ses arguments sont les paramètres de l'endpoint, et publier suffit : pas de redémarrage. Un endpoint sans bloc `mcp:` n'est jamais un outil.
 
-Le moteur appelle l'API avec sa seule clé (`BREVIS_ENDPOINTS_KEY`), donc **chaque agent lit en tant que tenant de cette clé** : un jeton MCP choisit quels outils, jamais quel tenant.
+Le moteur appelle l'API avec **un identifiant qui lui est propre** : avec `BREVIS_INTERNAL_TOKEN` défini, il en dérive un par API, et une API qui reçoit ses clés de ce moteur le connaît par la liste qu'elle synchronise déjà. Personne ne crée de clé pour le moteur. `BREVIS_ENDPOINTS_KEY` l'emporte toujours quand elle est définie, pour une API dont les clés ne viennent pas de ce moteur.
+
+Un seul identifiant, donc **chaque agent lit en tant qu'un seul tenant** : un jeton MCP choisit quels outils, jamais quel tenant. `BREVIS_ENDPOINTS_TENANT` le désigne ; sans lui, seuls les endpoints déclarés `tenant: none` sont des outils.
 
 ## Runs et planifications
 
@@ -162,7 +164,23 @@ streams:
 
 L'outil est `ingest_<gateway>_<stream>`. Le moteur vérifie chaque événement contre `input_schema` avant qu'il ne parte, puis l'envoie par POST au stream comme le fait n'importe quel producteur : la même identité, le même buffer et la même dead letter.
 
-Le moteur n'envoie qu'aux gateways que l'opérateur a listés dans `BREVIS_GATEWAY_URLS`, avec `BREVIS_GATEWAY_KEY`. Il ne suit jamais une adresse portée par un manifeste.
+Le moteur n'envoie qu'aux gateways que l'opérateur a listés dans `BREVIS_GATEWAY_URLS`, avec un identifiant qui lui est propre, comme pour les endpoints (`BREVIS_GATEWAY_KEY` l'emporte toujours quand elle est définie). Il ne suit jamais une adresse portée par un manifeste.
+
+## Est-ce un outil ?
+
+Un bloc `mcp:` demande ; il ne garantit rien. La page de l'endpoint et celle du stream dans la console disent où chacun en est : le nom de l'outil et le scope qui l'atteint, ou pourquoi il n'est pas listé. `get_endpoint` et `get_stream` répondent la même chose sous `mcp`.
+
+| raison | ce que cela signifie | que faire |
+|---|---|---|
+| `mcp_off` | le moteur n'a pas de `mcp.yml` | définissez `BREVIS_MCP_FILE` |
+| `group_off` | le fichier garde `endpoints` ou `ingest` désactivé | activez le groupe |
+| `not_callable` | le moteur n'a pas d'adresse pour l'API ou le gateway | listez-le dans `BREVIS_ENDPOINTS_URLS` ou `BREVIS_GATEWAY_URLS` |
+| `tenant_unset` | l'endpoint est `tenant: key` et aucun tenant n'est défini pour le moteur | définissez `BREVIS_ENDPOINTS_TENANT` |
+| `name_taken` | un autre outil porte déjà ce nom | renommez l'un des deux |
+| `name_too_long` | le nom dépasse 64 caractères | raccourcissez le nom de l'API ou de l'endpoint |
+| `refused` | l'outil est mal formé ; la page montre les mots du moteur | corrigez ce qu'elle désigne |
+
+Un appel qui répond `401` avec `"code": "engine_key_refused"` est l'API ou le gateway qui refuse l'identifiant **du moteur**, jamais le jeton de l'agent : le service n'a pas encore synchronisé sa liste de clés (jusqu'à 30 secondes après un démarrage), ou ses clés ne viennent pas de ce moteur.
 
 ## Ce qui est enregistré
 

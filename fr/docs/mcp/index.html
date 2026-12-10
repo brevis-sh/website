@@ -23,7 +23,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="brevis.sh: open source data infrastructure in Go">
-<meta property="article:modified_time" content="2026-12-09">
+<meta property="article:modified_time" content="2026-12-10">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MCP — Documentation">
 <meta name="twitter:description" content="Le moteur en outils pour un agent : lire runs et logs, interroger les données, appeler des endpoints, déclencher des workflows, derrière un jeton à portées.">
@@ -48,7 +48,7 @@
       "description": "Le moteur en outils pour un agent : lire runs et logs, interroger les données, appeler des endpoints, déclencher des workflows, derrière un jeton à portées.",
       "url": "https://brevis.sh/fr/docs/mcp/",
       "inLanguage": "fr",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-10",
       "image": "https://brevis.sh/assets/og.png",
       "isPartOf": {
         "@type": "WebSite",
@@ -273,7 +273,8 @@ export BREVIS_MCP_TOKEN=...   <span class="t-c"># from the console, shown once</
       <span class="t-k">campaign</span>: {type: string, max_len: 64, required: <span class="t-n">true</span>, description: Campaign slug.}
     <span class="t-k">sql_file</span>: endpoints/clicks.sql</code></pre></div>
 <p>L'outil est <code>endpoint_&lt;api&gt;_&lt;name&gt;</code>, ses arguments sont les paramètres de l'endpoint, et publier suffit : pas de redémarrage. Un endpoint sans bloc <code>mcp:</code> n'est jamais un outil.</p>
-<p>Le moteur appelle l'API avec sa seule clé (<code>BREVIS_ENDPOINTS_KEY</code>), donc <strong>chaque agent lit en tant que tenant de cette clé</strong> : un jeton MCP choisit quels outils, jamais quel tenant.</p>
+<p>Le moteur appelle l'API avec <strong>un identifiant qui lui est propre</strong> : avec <code>BREVIS_INTERNAL_TOKEN</code> défini, il en dérive un par API, et une API qui reçoit ses clés de ce moteur le connaît par la liste qu'elle synchronise déjà. Personne ne crée de clé pour le moteur. <code>BREVIS_ENDPOINTS_KEY</code> l'emporte toujours quand elle est définie, pour une API dont les clés ne viennent pas de ce moteur.</p>
+<p>Un seul identifiant, donc <strong>chaque agent lit en tant qu'un seul tenant</strong> : un jeton MCP choisit quels outils, jamais quel tenant. <code>BREVIS_ENDPOINTS_TENANT</code> le désigne ; sans lui, seuls les endpoints déclarés <code>tenant: none</code> sont des outils.</p>
 <h2 id="runs-and-schedules">Runs et planifications<a class="anchor" href="#runs-and-schedules" aria-label="link">#</a></h2>
 <p><code>trigger_workflow</code>, <code>cancel_run</code>, <code>pause_workflow</code> et <code>resume_workflow</code> sont les routes derrière les boutons de la console, avec leurs refus : un paramètre que le workflow n'accepte pas, un slot hors du cron, un workflow sans planification.</p>
 <ul><li><strong>La pause et la reprise disent l'état qu'elles veulent.</strong> Mettre en pause deux fois met en pause une fois ; aucune n'inverse jamais.</li><li><strong>Qui l'a fait est enregistré</strong> sous la forme <code>mcp:&lt;token name&gt;</code> : sur le run, à côté de son déclencheur, et dans le fil de la vue d'ensemble.</li><li><strong>Le client est informé de ce que chacune risque.</strong> <code>cancel_run</code> est marqué comme destructif, de sorte qu'un client qui demande d'abord à une personne demande avant lui.</li></ul>
@@ -301,7 +302,11 @@ export BREVIS_MCP_TOKEN=...   <span class="t-c"># from the console, shown once</
         <span class="t-k">properties</span>:
           <span class="t-k">name</span>: {type: string}</code></pre></div>
 <p>L'outil est <code>ingest_&lt;gateway&gt;_&lt;stream&gt;</code>. Le moteur vérifie chaque événement contre <code>input_schema</code> avant qu'il ne parte, puis l'envoie par POST au stream comme le fait n'importe quel producteur : la même identité, le même buffer et la même dead letter.</p>
-<p>Le moteur n'envoie qu'aux gateways que l'opérateur a listés dans <code>BREVIS_GATEWAY_URLS</code>, avec <code>BREVIS_GATEWAY_KEY</code>. Il ne suit jamais une adresse portée par un manifeste.</p>
+<p>Le moteur n'envoie qu'aux gateways que l'opérateur a listés dans <code>BREVIS_GATEWAY_URLS</code>, avec un identifiant qui lui est propre, comme pour les endpoints (<code>BREVIS_GATEWAY_KEY</code> l'emporte toujours quand elle est définie). Il ne suit jamais une adresse portée par un manifeste.</p>
+<h2 id="is-it-a-tool">Est-ce un outil ?<a class="anchor" href="#is-it-a-tool" aria-label="link">#</a></h2>
+<p>Un bloc <code>mcp:</code> demande ; il ne garantit rien. La page de l'endpoint et celle du stream dans la console disent où chacun en est : le nom de l'outil et le scope qui l'atteint, ou pourquoi il n'est pas listé. <code>get_endpoint</code> et <code>get_stream</code> répondent la même chose sous <code>mcp</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>raison</th><th>ce que cela signifie</th><th>que faire</th></tr></thead><tbody><tr><td><code>mcp_off</code></td><td>le moteur n'a pas de <code>mcp.yml</code></td><td>définissez <code>BREVIS_MCP_FILE</code></td></tr><tr><td><code>group_off</code></td><td>le fichier garde <code>endpoints</code> ou <code>ingest</code> désactivé</td><td>activez le groupe</td></tr><tr><td><code>not_callable</code></td><td>le moteur n'a pas d'adresse pour l'API ou le gateway</td><td>listez-le dans <code>BREVIS_ENDPOINTS_URLS</code> ou <code>BREVIS_GATEWAY_URLS</code></td></tr><tr><td><code>tenant_unset</code></td><td>l'endpoint est <code>tenant: key</code> et aucun tenant n'est défini pour le moteur</td><td>définissez <code>BREVIS_ENDPOINTS_TENANT</code></td></tr><tr><td><code>name_taken</code></td><td>un autre outil porte déjà ce nom</td><td>renommez l'un des deux</td></tr><tr><td><code>name_too_long</code></td><td>le nom dépasse 64 caractères</td><td>raccourcissez le nom de l'API ou de l'endpoint</td></tr><tr><td><code>refused</code></td><td>l'outil est mal formé ; la page montre les mots du moteur</td><td>corrigez ce qu'elle désigne</td></tr></tbody></table></div>
+<p>Un appel qui répond <code>401</code> avec <code>"code": "engine_key_refused"</code> est l'API ou le gateway qui refuse l'identifiant <strong>du moteur</strong>, jamais le jeton de l'agent : le service n'a pas encore synchronisé sa liste de clés (jusqu'à 30 secondes après un démarrage), ou ses clés ne viennent pas de ce moteur.</p>
 <h2 id="what-is-recorded">Ce qui est enregistré<a class="anchor" href="#what-is-recorded" aria-label="link">#</a></h2>
 <p>Chaque appel d'outil est une ligne de log (<code>mcp call</code>) avec le jeton, l'outil, le résultat, le temps pris et les <strong>noms</strong> des arguments. Les valeurs ne sont pas journalisées, sauf l'instruction de <code>sql_query</code>.</p>
 <p>Les requêtes sont comptées par jeton sur le <code>/metrics</code> du moteur, de sorte que la page d'un jeton dans la console montre son trafic comme celle d'un jeton de gateway.</p>
@@ -318,7 +323,7 @@ export BREVIS_MCP_TOKEN=...   <span class="t-c"># from the console, shown once</
 
     <aside class="toc" aria-label="Sur cette page">
       <p class="toc-t">Sur cette page</p>
-      <ul><li class="toc-2"><a href="#three-switches">Trois interrupteurs</a></li><li class="toc-2"><a href="#the-groups-and-their-tools">Les groupes et leurs outils</a></li><li class="toc-2"><a href="#turn-it-on">L&#x27;allumer</a></li><li class="toc-2"><a href="#mint-a-token">Émettre un jeton</a></li><li class="toc-2"><a href="#connect-a-client">Connecter un client</a></li><li class="toc-2"><a href="#what-a-tool-answers">Ce qu&#x27;un outil répond</a></li><li class="toc-2"><a href="#sql">SQL</a></li><li class="toc-2"><a href="#endpoints-as-tools">Les endpoints comme outils</a></li><li class="toc-2"><a href="#runs-and-schedules">Runs et planifications</a></li><li class="toc-2"><a href="#streams-as-tools">Les streams comme outils</a></li><li class="toc-2"><a href="#what-is-recorded">Ce qui est enregistré</a></li></ul>
+      <ul><li class="toc-2"><a href="#three-switches">Trois interrupteurs</a></li><li class="toc-2"><a href="#the-groups-and-their-tools">Les groupes et leurs outils</a></li><li class="toc-2"><a href="#turn-it-on">L&#x27;allumer</a></li><li class="toc-2"><a href="#mint-a-token">Émettre un jeton</a></li><li class="toc-2"><a href="#connect-a-client">Connecter un client</a></li><li class="toc-2"><a href="#what-a-tool-answers">Ce qu&#x27;un outil répond</a></li><li class="toc-2"><a href="#sql">SQL</a></li><li class="toc-2"><a href="#endpoints-as-tools">Les endpoints comme outils</a></li><li class="toc-2"><a href="#runs-and-schedules">Runs et planifications</a></li><li class="toc-2"><a href="#streams-as-tools">Les streams comme outils</a></li><li class="toc-2"><a href="#is-it-a-tool">Est-ce un outil ?</a></li><li class="toc-2"><a href="#what-is-recorded">Ce qui est enregistré</a></li></ul>
     </aside>
   </main>
 </div>

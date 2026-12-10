@@ -132,7 +132,9 @@ endpoints:
 
 Tool-nya adalah `endpoint_<api>_<name>`, argumennya adalah parameter endpoint itu, dan mempublikasikan sudah cukup: tanpa restart. Endpoint tanpa blok `mcp:` tidak pernah menjadi tool.
 
-Engine memanggil API dengan satu key miliknya (`BREVIS_ENDPOINTS_KEY`), sehingga **setiap agen membaca sebagai tenant dari key itu**: token MCP memilih tool yang mana, tidak pernah tenant yang mana.
+Engine memanggil API dengan **kredensial miliknya sendiri**: bila `BREVIS_INTERNAL_TOKEN` diatur, engine menurunkan satu kredensial per API, dan API yang mengambil key-nya dari engine ini mengenalinya lewat daftar yang sudah disinkronkannya. Tidak ada yang membuat key untuk engine. `BREVIS_ENDPOINTS_KEY` tetap diutamakan bila diatur, untuk API yang key-nya bukan dari engine ini.
+
+Satu kredensial, sehingga **setiap agen membaca sebagai satu tenant**: token MCP memilih tool yang mana, tidak pernah tenant yang mana. `BREVIS_ENDPOINTS_TENANT` menentukannya; tanpa itu, hanya endpoint yang dideklarasikan `tenant: none` yang menjadi tool.
 
 ## Run dan jadwal
 
@@ -162,7 +164,23 @@ streams:
 
 Tool-nya adalah `ingest_<gateway>_<stream>`. Engine menahan setiap event pada `input_schema` sebelum ia berangkat, lalu mem-post-nya ke stream seperti yang dilakukan producer mana pun: identitas, buffer, dan dead letter yang sama.
 
-Engine hanya mem-post ke gateway yang didaftarkan operator di `BREVIS_GATEWAY_URLS`, dengan `BREVIS_GATEWAY_KEY`. Ia tidak pernah mengikuti alamat yang dibawa sebuah manifest.
+Engine hanya mem-post ke gateway yang didaftarkan operator di `BREVIS_GATEWAY_URLS`, dengan kredensial miliknya sendiri, seperti pada endpoint (`BREVIS_GATEWAY_KEY` tetap diutamakan bila diatur). Ia tidak pernah mengikuti alamat yang dibawa sebuah manifest.
+
+## Apakah ini sebuah tool?
+
+Blok `mcp:` meminta; tidak menjamin. Halaman endpoint dan halaman stream di konsol menyebutkan keadaan masing-masing: nama tool dan scope yang menjangkaunya, atau mengapa tool itu tidak terdaftar. `get_endpoint` dan `get_stream` menjawab hal yang sama di bawah `mcp`.
+
+| alasan | artinya | yang perlu dilakukan |
+|---|---|---|
+| `mcp_off` | engine tidak punya `mcp.yml` | atur `BREVIS_MCP_FILE` |
+| `group_off` | file membiarkan `endpoints` atau `ingest` mati | nyalakan grupnya |
+| `not_callable` | engine tidak punya alamat untuk API atau gateway | daftarkan di `BREVIS_ENDPOINTS_URLS` atau `BREVIS_GATEWAY_URLS` |
+| `tenant_unset` | endpoint-nya `tenant: key` dan tidak ada tenant yang ditentukan untuk engine | atur `BREVIS_ENDPOINTS_TENANT` |
+| `name_taken` | tool lain sudah memakai nama itu | ganti nama salah satunya |
+| `name_too_long` | namanya lebih dari 64 karakter | pendekkan nama API atau endpoint |
+| `refused` | tool-nya salah bentuk; halaman menampilkan kata-kata engine | perbaiki yang disebutkannya |
+
+Panggilan yang menjawab `401` dengan `"code": "engine_key_refused"` berarti API atau gateway menolak kredensial **milik engine**, bukan token agen: layanan itu belum menyinkronkan daftar key-nya (hingga 30 detik setelah mulai), atau key-nya bukan dari engine ini.
 
 ## Apa yang dicatat
 

@@ -132,7 +132,9 @@ endpoints:
 
 도구는 `endpoint_<api>_<name>`이고, 그 인자는 엔드포인트의 매개변수이며, 게시만 하면 됩니다. 재시작은 필요 없습니다. `mcp:` 블록이 없는 엔드포인트는 결코 도구가 되지 않습니다.
 
-엔진은 자신의 키 하나(`BREVIS_ENDPOINTS_KEY`)로 API를 호출하므로, **모든 에이전트는 그 키의 테넌트로서 읽습니다**. MCP 토큰은 어떤 도구인지를 고를 뿐, 어떤 테넌트인지는 고르지 않습니다.
+엔진은 **자체 자격 증명**으로 API를 호출합니다. `BREVIS_INTERNAL_TOKEN`이 설정되어 있으면 엔진은 API마다 자격 증명을 하나씩 파생하고, 이 엔진에서 키를 받는 API는 이미 동기화하는 목록을 통해 그것을 알게 됩니다. 엔진을 위해 키를 발급하는 사람은 없습니다. `BREVIS_ENDPOINTS_KEY`는 설정되어 있으면 여전히 우선하며, 키가 이 엔진의 것이 아닌 API를 위한 것입니다.
+
+자격 증명이 하나이므로 **모든 에이전트는 하나의 테넌트로서 읽습니다**. MCP 토큰은 어떤 도구인지를 고를 뿐, 어떤 테넌트인지는 고르지 않습니다. 그 테넌트는 `BREVIS_ENDPOINTS_TENANT`로 지정하며, 지정하지 않으면 `tenant: none`으로 선언된 엔드포인트만 도구가 됩니다.
 
 ## run과 스케줄
 
@@ -162,7 +164,23 @@ streams:
 
 도구는 `ingest_<gateway>_<stream>`입니다. 엔진은 각 이벤트가 나가기 전에 `input_schema`에 맞는지 검증한 다음, 여느 프로듀서처럼 stream에 POST합니다. 아이덴티티, 버퍼, dead letter도 같습니다.
 
-엔진은 운영자가 `BREVIS_GATEWAY_URLS`에 나열한 게이트웨이에만, `BREVIS_GATEWAY_KEY`로 POST합니다. manifest에 담긴 주소는 결코 따라가지 않습니다.
+엔진은 운영자가 `BREVIS_GATEWAY_URLS`에 나열한 게이트웨이에만, 엔드포인트와 마찬가지로 자체 자격 증명으로 POST합니다(`BREVIS_GATEWAY_KEY`는 설정되어 있으면 여전히 우선합니다). manifest에 담긴 주소는 결코 따라가지 않습니다.
+
+## 도구가 되었는가
+
+`mcp:` 블록은 요청일 뿐, 보장이 아닙니다. 콘솔의 엔드포인트 페이지와 stream 페이지가 각각의 상태를 알려 줍니다. 도구의 이름과 그것에 닿는 스코프, 또는 목록에 없는 이유입니다. `get_endpoint`와 `get_stream`도 `mcp` 아래에 같은 내용을 답합니다.
+
+| 이유 | 의미 | 할 일 |
+|---|---|---|
+| `mcp_off` | 엔진에 `mcp.yml`이 없음 | `BREVIS_MCP_FILE`을 설정 |
+| `group_off` | 파일이 `endpoints` 또는 `ingest`를 꺼 둠 | 그룹을 켬 |
+| `not_callable` | 엔진에 API 또는 게이트웨이의 주소가 없음 | `BREVIS_ENDPOINTS_URLS` 또는 `BREVIS_GATEWAY_URLS`에 나열 |
+| `tenant_unset` | 엔드포인트가 `tenant: key`인데 엔진의 테넌트가 지정되지 않음 | `BREVIS_ENDPOINTS_TENANT`를 설정 |
+| `name_taken` | 다른 도구가 이미 그 이름을 씀 | 둘 중 하나의 이름을 바꿈 |
+| `name_too_long` | 이름이 64자를 넘음 | API 또는 엔드포인트의 이름을 줄임 |
+| `refused` | 도구의 형식이 잘못됨. 페이지에 엔진의 말이 표시됨 | 가리키는 부분을 고침 |
+
+`401`과 `"code": "engine_key_refused"`로 답하는 호출은 API 또는 게이트웨이가 **엔진의** 자격 증명을 거부한 것이며, 에이전트의 토큰 문제가 아닙니다. 그 서비스가 아직 키 목록을 동기화하지 않았거나(시작 후 최대 30초), 그 키가 이 엔진의 것이 아닙니다.
 
 ## 기록되는 것
 
