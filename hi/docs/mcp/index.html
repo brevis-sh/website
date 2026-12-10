@@ -23,7 +23,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="brevis.sh: open source data infrastructure in Go">
-<meta property="article:modified_time" content="2026-12-09">
+<meta property="article:modified_time" content="2026-12-10">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MCP — दस्तावेज़">
 <meta name="twitter:description" content="Engine, एजेंट के लिए टूल के रूप में: run और लॉग पढ़ना, डेटा query करना, endpoints कॉल करना, workflows ट्रिगर करना, events भेजना, scopes वाले token के पीछे।">
@@ -48,7 +48,7 @@
       "description": "Engine, एजेंट के लिए टूल के रूप में: run और लॉग पढ़ना, डेटा query करना, endpoints कॉल करना, workflows ट्रिगर करना, events भेजना, scopes वाले token के पीछे।",
       "url": "https://brevis.sh/hi/docs/mcp/",
       "inLanguage": "hi",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-10",
       "image": "https://brevis.sh/assets/og.png",
       "isPartOf": {
         "@type": "WebSite",
@@ -273,7 +273,8 @@ export BREVIS_MCP_TOKEN=...   <span class="t-c"># from the console, shown once</
       <span class="t-k">campaign</span>: {type: string, max_len: 64, required: <span class="t-n">true</span>, description: Campaign slug.}
     <span class="t-k">sql_file</span>: endpoints/clicks.sql</code></pre></div>
 <p>टूल <code>endpoint_&lt;api&gt;_&lt;name&gt;</code> है, उसके arguments endpoint के पैरामीटर हैं, और प्रकाशित करना ही काफ़ी है: कोई restart नहीं। जिस endpoint में <code>mcp:</code> block नहीं है वह कभी टूल नहीं होता।</p>
-<p>Engine API को अपनी एक key (<code>BREVIS_ENDPOINTS_KEY</code>) से कॉल करता है, इसलिए <strong>हर एजेंट उस key के tenant के रूप में पढ़ता है</strong>: MCP token यह चुनता है कि कौन-से टूल, यह कभी नहीं कि कौन-सा tenant।</p>
+<p>Engine API को <strong>अपने ही क्रेडेंशियल</strong> से कॉल करता है: <code>BREVIS_INTERNAL_TOKEN</code> सेट होने पर वह हर API के लिए एक क्रेडेंशियल निकालता है, और जो API अपनी keys इसी engine से लेता है, वह उसे उसी सूची से जान लेता है जिसे वह पहले से सिंक करता है। Engine के लिए कोई key नहीं बनाता। <code>BREVIS_ENDPOINTS_KEY</code> सेट होने पर अब भी वही चलता है, उस API के लिए जिसकी keys इस engine की नहीं हैं।</p>
+<p>एक क्रेडेंशियल, इसलिए <strong>हर एजेंट एक ही tenant के रूप में पढ़ता है</strong>: MCP token यह चुनता है कि कौन-से टूल, यह कभी नहीं कि कौन-सा tenant। <code>BREVIS_ENDPOINTS_TENANT</code> उसे तय करता है; उसके बिना सिर्फ़ <code>tenant: none</code> घोषित endpoints ही टूल होते हैं।</p>
 <h2 id="runs-and-schedules">Run और शेड्यूल<a class="anchor" href="#runs-and-schedules" aria-label="link">#</a></h2>
 <p><code>trigger_workflow</code>, <code>cancel_run</code>, <code>pause_workflow</code> और <code>resume_workflow</code> console के बटनों के पीछे के routes हैं, उनके इनकारों के साथ: ऐसा पैरामीटर जो workflow नहीं लेता, cron से बाहर का slot, बिना शेड्यूल का workflow।</p>
 <ul><li><strong>Pause और resume वह स्थिति कहते हैं जो वे चाहते हैं।</strong> दो बार pause करना एक बार pause करता है; दोनों में से कोई कभी उलटता नहीं।</li><li><strong>किसने किया, यह दर्ज होता है</strong> <code>mcp:&lt;token name&gt;</code> के रूप में: run पर, उसके trigger के बगल में, और अवलोकन की फ़ीड में।</li><li><strong>क्लाइंट को बताया जाता है कि हर एक में क्या जोखिम है।</strong> <code>cancel_run</code> विनाशकारी के रूप में चिह्नित है, इसलिए जो क्लाइंट पहले किसी व्यक्ति से पूछता है वह इससे पहले पूछता है।</li></ul>
@@ -301,7 +302,11 @@ export BREVIS_MCP_TOKEN=...   <span class="t-c"># from the console, shown once</
         <span class="t-k">properties</span>:
           <span class="t-k">name</span>: {type: string}</code></pre></div>
 <p>टूल <code>ingest_&lt;gateway&gt;_&lt;stream&gt;</code> है। Engine हर event को निकलने से पहले <code>input_schema</code> पर परखता है, फिर उसे stream पर वैसे ही post करता है जैसे कोई भी producer करता है: वही पहचान, buffer और dead letter।</p>
-<p>Engine सिर्फ़ उन gateways पर post करता है जिन्हें ऑपरेटर ने <code>BREVIS_GATEWAY_URLS</code> में सूचीबद्ध किया है, <code>BREVIS_GATEWAY_KEY</code> के साथ। वह कभी उस पते का पीछा नहीं करता जो कोई manifest लेकर आता है।</p>
+<p>Engine सिर्फ़ उन gateways पर post करता है जिन्हें ऑपरेटर ने <code>BREVIS_GATEWAY_URLS</code> में सूचीबद्ध किया है, अपने ही क्रेडेंशियल के साथ, जैसे endpoints में (<code>BREVIS_GATEWAY_KEY</code> सेट होने पर अब भी वही चलता है)। वह कभी उस पते का पीछा नहीं करता जो कोई manifest लेकर आता है।</p>
+<h2 id="is-it-a-tool">क्या यह टूल है?<a class="anchor" href="#is-it-a-tool" aria-label="link">#</a></h2>
+<p><code>mcp:</code> ब्लॉक माँगता है; गारंटी नहीं देता। कंसोल में endpoint का और stream का पेज बताता है कि हर एक की स्थिति क्या है: टूल का नाम और उस तक पहुँचने वाला scope, या वह सूची में क्यों नहीं है। <code>get_endpoint</code> और <code>get_stream</code> यही बात <code>mcp</code> के तहत बताते हैं।</p>
+<div class="table-wrap"><table><thead><tr><th>कारण</th><th>इसका मतलब</th><th>क्या करें</th></tr></thead><tbody><tr><td><code>mcp_off</code></td><td>engine के पास <code>mcp.yml</code> नहीं है</td><td><code>BREVIS_MCP_FILE</code> सेट करें</td></tr><tr><td><code>group_off</code></td><td>फ़ाइल <code>endpoints</code> या <code>ingest</code> को बंद रखती है</td><td>ग्रुप चालू करें</td></tr><tr><td><code>not_callable</code></td><td>engine के पास API या gateway का पता नहीं है</td><td>उसे <code>BREVIS_ENDPOINTS_URLS</code> या <code>BREVIS_GATEWAY_URLS</code> में सूचीबद्ध करें</td></tr><tr><td><code>tenant_unset</code></td><td>endpoint <code>tenant: key</code> है और engine के लिए कोई tenant तय नहीं है</td><td><code>BREVIS_ENDPOINTS_TENANT</code> सेट करें</td></tr><tr><td><code>name_taken</code></td><td>किसी और टूल का यही नाम है</td><td>दोनों में से एक का नाम बदलें</td></tr><tr><td><code>name_too_long</code></td><td>नाम 64 अक्षरों से लंबा है</td><td>API या endpoint का नाम छोटा करें</td></tr><tr><td><code>refused</code></td><td>टूल ग़लत बना है; पेज engine के शब्द दिखाता है</td><td>जो वह बताए उसे ठीक करें</td></tr></tbody></table></div>
+<p>जो कॉल <code>401</code> के साथ <code>"code": "engine_key_refused"</code> लौटाए, उसमें API या gateway ने <strong>engine का</strong> क्रेडेंशियल अस्वीकार किया है, एजेंट का token नहीं: उस सेवा ने अभी अपनी key सूची सिंक नहीं की (शुरू होने के बाद 30 सेकंड तक), या उसकी keys इस engine की नहीं हैं।</p>
 <h2 id="what-is-recorded">क्या दर्ज होता है<a class="anchor" href="#what-is-recorded" aria-label="link">#</a></h2>
 <p>हर टूल कॉल एक लॉग पंक्ति (<code>mcp call</code>) है जिसमें token, टूल, नतीजा, लगा समय और arguments के <strong>नाम</strong> होते हैं। मान लॉग नहीं होते, <code>sql_query</code> के स्टेटमेंट को छोड़कर।</p>
 <p>Requests engine के <code>/metrics</code> पर प्रति token गिने जाते हैं, इसलिए console में token का पेज उसका ट्रैफ़िक gateway के token की तरह दिखाता है।</p>
@@ -318,7 +323,7 @@ export BREVIS_MCP_TOKEN=...   <span class="t-c"># from the console, shown once</
 
     <aside class="toc" aria-label="इस पेज पर">
       <p class="toc-t">इस पेज पर</p>
-      <ul><li class="toc-2"><a href="#three-switches">तीन स्विच</a></li><li class="toc-2"><a href="#the-groups-and-their-tools">समूह और उनके टूल</a></li><li class="toc-2"><a href="#turn-it-on">इसे चालू करें</a></li><li class="toc-2"><a href="#mint-a-token">Token बनाएँ</a></li><li class="toc-2"><a href="#connect-a-client">क्लाइंट कनेक्ट करें</a></li><li class="toc-2"><a href="#what-a-tool-answers">टूल क्या जवाब देता है</a></li><li class="toc-2"><a href="#sql">SQL</a></li><li class="toc-2"><a href="#endpoints-as-tools">टूल के रूप में endpoints</a></li><li class="toc-2"><a href="#runs-and-schedules">Run और शेड्यूल</a></li><li class="toc-2"><a href="#streams-as-tools">टूल के रूप में streams</a></li><li class="toc-2"><a href="#what-is-recorded">क्या दर्ज होता है</a></li></ul>
+      <ul><li class="toc-2"><a href="#three-switches">तीन स्विच</a></li><li class="toc-2"><a href="#the-groups-and-their-tools">समूह और उनके टूल</a></li><li class="toc-2"><a href="#turn-it-on">इसे चालू करें</a></li><li class="toc-2"><a href="#mint-a-token">Token बनाएँ</a></li><li class="toc-2"><a href="#connect-a-client">क्लाइंट कनेक्ट करें</a></li><li class="toc-2"><a href="#what-a-tool-answers">टूल क्या जवाब देता है</a></li><li class="toc-2"><a href="#sql">SQL</a></li><li class="toc-2"><a href="#endpoints-as-tools">टूल के रूप में endpoints</a></li><li class="toc-2"><a href="#runs-and-schedules">Run और शेड्यूल</a></li><li class="toc-2"><a href="#streams-as-tools">टूल के रूप में streams</a></li><li class="toc-2"><a href="#is-it-a-tool">क्या यह टूल है?</a></li><li class="toc-2"><a href="#what-is-recorded">क्या दर्ज होता है</a></li></ul>
     </aside>
   </main>
 </div>

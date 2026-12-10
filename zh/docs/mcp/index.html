@@ -23,7 +23,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="brevis.sh: open source data infrastructure in Go">
-<meta property="article:modified_time" content="2026-12-09">
+<meta property="article:modified_time" content="2026-12-10">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MCP — 文档">
 <meta name="twitter:description" content="把引擎变成智能体的工具：读取运行和日志、查询数据、调用 endpoint、触发 workflow 并发送事件，每一项都要凭带权限范围的 token。">
@@ -48,7 +48,7 @@
       "description": "把引擎变成智能体的工具：读取运行和日志、查询数据、调用 endpoint、触发 workflow 并发送事件，每一项都要凭带权限范围的 token。",
       "url": "https://brevis.sh/zh/docs/mcp/",
       "inLanguage": "zh-CN",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-10",
       "image": "https://brevis.sh/assets/og.png",
       "isPartOf": {
         "@type": "WebSite",
@@ -273,7 +273,8 @@ export BREVIS_MCP_TOKEN=...   <span class="t-c"># from the console, shown once</
       <span class="t-k">campaign</span>: {type: string, max_len: 64, required: <span class="t-n">true</span>, description: Campaign slug.}
     <span class="t-k">sql_file</span>: endpoints/clicks.sql</code></pre></div>
 <p>工具名是 <code>endpoint_&lt;api&gt;_&lt;name&gt;</code>，它的参数就是 endpoint 的参数，只需发布即可：无需重启。没有 <code>mcp:</code> 块的 endpoint 永远不是工具。</p>
-<p>引擎用它唯一的密钥（<code>BREVIS_ENDPOINTS_KEY</code>）调用 API，所以<strong>每个智能体都以该密钥的 tenant 身份读取</strong>：MCP token 选择的是哪些工具，从来不是哪个 tenant。</p>
+<p>引擎用<strong>自己的凭据</strong>调用 API：设置了 <code>BREVIS_INTERNAL_TOKEN</code> 后，它为每个 API 派生一个凭据，而从这个引擎获取密钥的 API 会通过它本来就在同步的列表得知该凭据。没有人需要为引擎创建密钥。<code>BREVIS_ENDPOINTS_KEY</code> 设置后仍然优先，用于密钥不来自这个引擎的 API。</p>
+<p>只有一个凭据，所以<strong>每个智能体都以同一个 tenant 身份读取</strong>：MCP token 选择的是哪些工具，从来不是哪个 tenant。这个 tenant 由 <code>BREVIS_ENDPOINTS_TENANT</code> 指定；未指定时，只有声明为 <code>tenant: none</code> 的 endpoint 才是工具。</p>
 <h2 id="runs-and-schedules">运行和调度<a class="anchor" href="#runs-and-schedules" aria-label="link">#</a></h2>
 <p><code>trigger_workflow</code>、<code>cancel_run</code>、<code>pause_workflow</code> 和 <code>resume_workflow</code> 就是 Console 按钮背后的路由，连同它们的拒绝：workflow 不接受的参数、不在 cron 上的 slot、没有调度的 workflow。</p>
 <ul><li><strong>暂停和恢复会说明它们想要的状态。</strong> 暂停两次只暂停一次；两者都不会反转状态。</li><li><strong>是谁做的会被记录</strong>为 <code>mcp:&lt;token name&gt;</code>：记在运行上，在它的触发方式旁边，也记在概览的动态里。</li><li><strong>客户端会被告知每个工具的风险。</strong> <code>cancel_run</code> 被标记为破坏性操作，所以会先询问人的客户端会在调用它之前询问。</li></ul>
@@ -301,7 +302,11 @@ export BREVIS_MCP_TOKEN=...   <span class="t-c"># from the console, shown once</
         <span class="t-k">properties</span>:
           <span class="t-k">name</span>: {type: string}</code></pre></div>
 <p>工具名是 <code>ingest_&lt;gateway&gt;_&lt;stream&gt;</code>。引擎在每个事件发出之前按 <code>input_schema</code> 校验它，然后像任何生产者一样把它发送到 stream：同样的标识、缓冲和 dead letter。</p>
-<p>引擎只向操作者在 <code>BREVIS_GATEWAY_URLS</code> 中列出的 gateway 发送，使用 <code>BREVIS_GATEWAY_KEY</code>。它从不跟随 manifest 中携带的地址。</p>
+<p>引擎只向操作者在 <code>BREVIS_GATEWAY_URLS</code> 中列出的 gateway 发送，和 endpoint 一样使用自己的凭据（<code>BREVIS_GATEWAY_KEY</code> 设置后仍然优先）。它从不跟随 manifest 中携带的地址。</p>
+<h2 id="is-it-a-tool">它成为工具了吗？<a class="anchor" href="#is-it-a-tool" aria-label="link">#</a></h2>
+<p><code>mcp:</code> 块只是请求，并不保证。控制台中 endpoint 的页面和 stream 的页面会说明各自的状态：工具的名称和能访问它的 scope，或者它没有被列出的原因。<code>get_endpoint</code> 和 <code>get_stream</code> 在 <code>mcp</code> 字段下给出同样的回答。</p>
+<div class="table-wrap"><table><thead><tr><th>原因</th><th>含义</th><th>怎么办</th></tr></thead><tbody><tr><td><code>mcp_off</code></td><td>引擎没有 <code>mcp.yml</code></td><td>设置 <code>BREVIS_MCP_FILE</code></td></tr><tr><td><code>group_off</code></td><td>文件把 <code>endpoints</code> 或 <code>ingest</code> 关着</td><td>打开该组</td></tr><tr><td><code>not_callable</code></td><td>引擎没有该 API 或 gateway 的地址</td><td>在 <code>BREVIS_ENDPOINTS_URLS</code> 或 <code>BREVIS_GATEWAY_URLS</code> 中列出</td></tr><tr><td><code>tenant_unset</code></td><td>endpoint 是 <code>tenant: key</code>，而没有为引擎指定 tenant</td><td>设置 <code>BREVIS_ENDPOINTS_TENANT</code></td></tr><tr><td><code>name_taken</code></td><td>另一个工具已经用了这个名称</td><td>重命名其中一个</td></tr><tr><td><code>name_too_long</code></td><td>名称超过 64 个字符</td><td>缩短 API 或 endpoint 的名称</td></tr><tr><td><code>refused</code></td><td>工具格式有误；页面会显示引擎的原话</td><td>修正它指出的问题</td></tr></tbody></table></div>
+<p>返回 <code>401</code> 且带有 <code>"code": "engine_key_refused"</code> 的调用，是 API 或 gateway 拒绝了<strong>引擎的</strong>凭据，而不是智能体的 token：该服务还没有同步密钥列表（启动后最多 30 秒），或者它的密钥不来自这个引擎。</p>
 <h2 id="what-is-recorded">记录了什么<a class="anchor" href="#what-is-recorded" aria-label="link">#</a></h2>
 <p>每次工具调用都是一行日志（<code>mcp call</code>），包含 token、工具、结果、耗时以及参数的<strong>名称</strong>。参数的值不会写入日志，<code>sql_query</code> 的语句除外。</p>
 <p>请求会在引擎的 <code>/metrics</code> 上按 token 计数，所以 Console 中 token 的页面会像 gateway 的 token 那样显示它的流量。</p>
@@ -318,7 +323,7 @@ export BREVIS_MCP_TOKEN=...   <span class="t-c"># from the console, shown once</
 
     <aside class="toc" aria-label="本页内容">
       <p class="toc-t">本页内容</p>
-      <ul><li class="toc-2"><a href="#three-switches">三个开关</a></li><li class="toc-2"><a href="#the-groups-and-their-tools">组及其工具</a></li><li class="toc-2"><a href="#turn-it-on">开启它</a></li><li class="toc-2"><a href="#mint-a-token">创建 token</a></li><li class="toc-2"><a href="#connect-a-client">连接客户端</a></li><li class="toc-2"><a href="#what-a-tool-answers">工具返回什么</a></li><li class="toc-2"><a href="#sql">SQL</a></li><li class="toc-2"><a href="#endpoints-as-tools">作为工具的 endpoint</a></li><li class="toc-2"><a href="#runs-and-schedules">运行和调度</a></li><li class="toc-2"><a href="#streams-as-tools">作为工具的 stream</a></li><li class="toc-2"><a href="#what-is-recorded">记录了什么</a></li></ul>
+      <ul><li class="toc-2"><a href="#three-switches">三个开关</a></li><li class="toc-2"><a href="#the-groups-and-their-tools">组及其工具</a></li><li class="toc-2"><a href="#turn-it-on">开启它</a></li><li class="toc-2"><a href="#mint-a-token">创建 token</a></li><li class="toc-2"><a href="#connect-a-client">连接客户端</a></li><li class="toc-2"><a href="#what-a-tool-answers">工具返回什么</a></li><li class="toc-2"><a href="#sql">SQL</a></li><li class="toc-2"><a href="#endpoints-as-tools">作为工具的 endpoint</a></li><li class="toc-2"><a href="#runs-and-schedules">运行和调度</a></li><li class="toc-2"><a href="#streams-as-tools">作为工具的 stream</a></li><li class="toc-2"><a href="#is-it-a-tool">它成为工具了吗？</a></li><li class="toc-2"><a href="#what-is-recorded">记录了什么</a></li></ul>
     </aside>
   </main>
 </div>

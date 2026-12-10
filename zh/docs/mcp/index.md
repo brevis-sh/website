@@ -132,7 +132,9 @@ endpoints:
 
 工具名是 `endpoint_<api>_<name>`，它的参数就是 endpoint 的参数，只需发布即可：无需重启。没有 `mcp:` 块的 endpoint 永远不是工具。
 
-引擎用它唯一的密钥（`BREVIS_ENDPOINTS_KEY`）调用 API，所以**每个智能体都以该密钥的 tenant 身份读取**：MCP token 选择的是哪些工具，从来不是哪个 tenant。
+引擎用**自己的凭据**调用 API：设置了 `BREVIS_INTERNAL_TOKEN` 后，它为每个 API 派生一个凭据，而从这个引擎获取密钥的 API 会通过它本来就在同步的列表得知该凭据。没有人需要为引擎创建密钥。`BREVIS_ENDPOINTS_KEY` 设置后仍然优先，用于密钥不来自这个引擎的 API。
+
+只有一个凭据，所以**每个智能体都以同一个 tenant 身份读取**：MCP token 选择的是哪些工具，从来不是哪个 tenant。这个 tenant 由 `BREVIS_ENDPOINTS_TENANT` 指定；未指定时，只有声明为 `tenant: none` 的 endpoint 才是工具。
 
 ## 运行和调度
 
@@ -162,7 +164,23 @@ streams:
 
 工具名是 `ingest_<gateway>_<stream>`。引擎在每个事件发出之前按 `input_schema` 校验它，然后像任何生产者一样把它发送到 stream：同样的标识、缓冲和 dead letter。
 
-引擎只向操作者在 `BREVIS_GATEWAY_URLS` 中列出的 gateway 发送，使用 `BREVIS_GATEWAY_KEY`。它从不跟随 manifest 中携带的地址。
+引擎只向操作者在 `BREVIS_GATEWAY_URLS` 中列出的 gateway 发送，和 endpoint 一样使用自己的凭据（`BREVIS_GATEWAY_KEY` 设置后仍然优先）。它从不跟随 manifest 中携带的地址。
+
+## 它成为工具了吗？
+
+`mcp:` 块只是请求，并不保证。控制台中 endpoint 的页面和 stream 的页面会说明各自的状态：工具的名称和能访问它的 scope，或者它没有被列出的原因。`get_endpoint` 和 `get_stream` 在 `mcp` 字段下给出同样的回答。
+
+| 原因 | 含义 | 怎么办 |
+|---|---|---|
+| `mcp_off` | 引擎没有 `mcp.yml` | 设置 `BREVIS_MCP_FILE` |
+| `group_off` | 文件把 `endpoints` 或 `ingest` 关着 | 打开该组 |
+| `not_callable` | 引擎没有该 API 或 gateway 的地址 | 在 `BREVIS_ENDPOINTS_URLS` 或 `BREVIS_GATEWAY_URLS` 中列出 |
+| `tenant_unset` | endpoint 是 `tenant: key`，而没有为引擎指定 tenant | 设置 `BREVIS_ENDPOINTS_TENANT` |
+| `name_taken` | 另一个工具已经用了这个名称 | 重命名其中一个 |
+| `name_too_long` | 名称超过 64 个字符 | 缩短 API 或 endpoint 的名称 |
+| `refused` | 工具格式有误；页面会显示引擎的原话 | 修正它指出的问题 |
+
+返回 `401` 且带有 `"code": "engine_key_refused"` 的调用，是 API 或 gateway 拒绝了**引擎的**凭据，而不是智能体的 token：该服务还没有同步密钥列表（启动后最多 30 秒），或者它的密钥不来自这个引擎。
 
 ## 记录了什么
 

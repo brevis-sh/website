@@ -132,7 +132,9 @@ endpoints:
 
 La herramienta es `endpoint_<api>_<name>`, sus argumentos son los parámetros del endpoint, y publicar es todo lo que hace falta: sin reinicio. Un endpoint sin bloque `mcp:` nunca es una herramienta.
 
-El engine llama a la API con su única clave (`BREVIS_ENDPOINTS_KEY`), así que **cada agente lee como el tenant de esa clave**: un token MCP elige qué herramientas, nunca qué tenant.
+El engine llama a la API con **una credencial propia**: con `BREVIS_INTERNAL_TOKEN` definido, deriva una por API, y una API que recibe sus claves de este engine la conoce por la lista que ya sincroniza. Nadie crea una clave para el engine. `BREVIS_ENDPOINTS_KEY` sigue prevaleciendo cuando está definida, para una API cuyas claves no son de este engine.
+
+Una credencial, así que **cada agente lee como un único tenant**: un token MCP elige qué herramientas, nunca qué tenant. `BREVIS_ENDPOINTS_TENANT` dice cuál es; sin él, solo los endpoints declarados `tenant: none` son herramientas.
 
 ## Runs y programaciones
 
@@ -162,7 +164,23 @@ streams:
 
 La herramienta es `ingest_<gateway>_<stream>`. El engine comprueba cada evento contra `input_schema` antes de que salga, y luego lo envía al stream como lo hace cualquier productor: la misma identidad, el mismo buffer y el mismo dead letter.
 
-El engine envía solo a los gateways que el operador listó en `BREVIS_GATEWAY_URLS`, con `BREVIS_GATEWAY_KEY`. Nunca sigue una dirección que lleva un manifiesto.
+El engine envía solo a los gateways que el operador listó en `BREVIS_GATEWAY_URLS`, con una credencial propia, como en los endpoints (`BREVIS_GATEWAY_KEY` sigue prevaleciendo cuando está definida). Nunca sigue una dirección que lleva un manifiesto.
+
+## ¿Es una herramienta?
+
+Un bloque `mcp:` lo pide; no lo garantiza. La página del endpoint y la del stream en la consola dicen cómo está cada uno: el nombre de la herramienta y el scope que la alcanza, o por qué no aparece en la lista. `get_endpoint` y `get_stream` responden lo mismo en `mcp`.
+
+| motivo | qué significa | qué hacer |
+|---|---|---|
+| `mcp_off` | el engine no tiene `mcp.yml` | define `BREVIS_MCP_FILE` |
+| `group_off` | el archivo mantiene `endpoints` o `ingest` apagado | activa el grupo |
+| `not_callable` | el engine no tiene dirección para la API o el gateway | lístalo en `BREVIS_ENDPOINTS_URLS` o `BREVIS_GATEWAY_URLS` |
+| `tenant_unset` | el endpoint es `tenant: key` y no se definió un tenant para el engine | define `BREVIS_ENDPOINTS_TENANT` |
+| `name_taken` | otra herramienta ya tiene ese nombre | renombra una de ellas |
+| `name_too_long` | el nombre supera los 64 caracteres | acorta el nombre de la API o del endpoint |
+| `refused` | la herramienta está mal formada; la página muestra las palabras del engine | corrige lo que señala |
+
+Una llamada que responde `401` con `"code": "engine_key_refused"` es la API o el gateway rechazando la credencial **del engine**, nunca el token del agente: el servicio aún no sincronizó su lista de claves (hasta 30 segundos después de arrancar), o sus claves no son de este engine.
 
 ## Qué queda registrado
 

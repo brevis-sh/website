@@ -132,7 +132,9 @@ endpoints:
 
 टूल `endpoint_<api>_<name>` है, उसके arguments endpoint के पैरामीटर हैं, और प्रकाशित करना ही काफ़ी है: कोई restart नहीं। जिस endpoint में `mcp:` block नहीं है वह कभी टूल नहीं होता।
 
-Engine API को अपनी एक key (`BREVIS_ENDPOINTS_KEY`) से कॉल करता है, इसलिए **हर एजेंट उस key के tenant के रूप में पढ़ता है**: MCP token यह चुनता है कि कौन-से टूल, यह कभी नहीं कि कौन-सा tenant।
+Engine API को **अपने ही क्रेडेंशियल** से कॉल करता है: `BREVIS_INTERNAL_TOKEN` सेट होने पर वह हर API के लिए एक क्रेडेंशियल निकालता है, और जो API अपनी keys इसी engine से लेता है, वह उसे उसी सूची से जान लेता है जिसे वह पहले से सिंक करता है। Engine के लिए कोई key नहीं बनाता। `BREVIS_ENDPOINTS_KEY` सेट होने पर अब भी वही चलता है, उस API के लिए जिसकी keys इस engine की नहीं हैं।
+
+एक क्रेडेंशियल, इसलिए **हर एजेंट एक ही tenant के रूप में पढ़ता है**: MCP token यह चुनता है कि कौन-से टूल, यह कभी नहीं कि कौन-सा tenant। `BREVIS_ENDPOINTS_TENANT` उसे तय करता है; उसके बिना सिर्फ़ `tenant: none` घोषित endpoints ही टूल होते हैं।
 
 ## Run और शेड्यूल
 
@@ -162,7 +164,23 @@ streams:
 
 टूल `ingest_<gateway>_<stream>` है। Engine हर event को निकलने से पहले `input_schema` पर परखता है, फिर उसे stream पर वैसे ही post करता है जैसे कोई भी producer करता है: वही पहचान, buffer और dead letter।
 
-Engine सिर्फ़ उन gateways पर post करता है जिन्हें ऑपरेटर ने `BREVIS_GATEWAY_URLS` में सूचीबद्ध किया है, `BREVIS_GATEWAY_KEY` के साथ। वह कभी उस पते का पीछा नहीं करता जो कोई manifest लेकर आता है।
+Engine सिर्फ़ उन gateways पर post करता है जिन्हें ऑपरेटर ने `BREVIS_GATEWAY_URLS` में सूचीबद्ध किया है, अपने ही क्रेडेंशियल के साथ, जैसे endpoints में (`BREVIS_GATEWAY_KEY` सेट होने पर अब भी वही चलता है)। वह कभी उस पते का पीछा नहीं करता जो कोई manifest लेकर आता है।
+
+## क्या यह टूल है?
+
+`mcp:` ब्लॉक माँगता है; गारंटी नहीं देता। कंसोल में endpoint का और stream का पेज बताता है कि हर एक की स्थिति क्या है: टूल का नाम और उस तक पहुँचने वाला scope, या वह सूची में क्यों नहीं है। `get_endpoint` और `get_stream` यही बात `mcp` के तहत बताते हैं।
+
+| कारण | इसका मतलब | क्या करें |
+|---|---|---|
+| `mcp_off` | engine के पास `mcp.yml` नहीं है | `BREVIS_MCP_FILE` सेट करें |
+| `group_off` | फ़ाइल `endpoints` या `ingest` को बंद रखती है | ग्रुप चालू करें |
+| `not_callable` | engine के पास API या gateway का पता नहीं है | उसे `BREVIS_ENDPOINTS_URLS` या `BREVIS_GATEWAY_URLS` में सूचीबद्ध करें |
+| `tenant_unset` | endpoint `tenant: key` है और engine के लिए कोई tenant तय नहीं है | `BREVIS_ENDPOINTS_TENANT` सेट करें |
+| `name_taken` | किसी और टूल का यही नाम है | दोनों में से एक का नाम बदलें |
+| `name_too_long` | नाम 64 अक्षरों से लंबा है | API या endpoint का नाम छोटा करें |
+| `refused` | टूल ग़लत बना है; पेज engine के शब्द दिखाता है | जो वह बताए उसे ठीक करें |
+
+जो कॉल `401` के साथ `"code": "engine_key_refused"` लौटाए, उसमें API या gateway ने **engine का** क्रेडेंशियल अस्वीकार किया है, एजेंट का token नहीं: उस सेवा ने अभी अपनी key सूची सिंक नहीं की (शुरू होने के बाद 30 सेकंड तक), या उसकी keys इस engine की नहीं हैं।
 
 ## क्या दर्ज होता है
 

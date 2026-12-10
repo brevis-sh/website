@@ -23,7 +23,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="brevis.sh: open source data infrastructure in Go">
-<meta property="article:modified_time" content="2026-12-09">
+<meta property="article:modified_time" content="2026-12-10">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MCP — Dokumentasi">
 <meta name="twitter:description" content="Engine sebagai tool untuk agen: membaca run dan log, meng-query data, memanggil endpoint, memicu workflow, dan mengirim event, di balik token dengan scope.">
@@ -48,7 +48,7 @@
       "description": "Engine sebagai tool untuk agen: membaca run dan log, meng-query data, memanggil endpoint, memicu workflow, dan mengirim event, di balik token dengan scope.",
       "url": "https://brevis.sh/id/docs/mcp/",
       "inLanguage": "id",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-10",
       "image": "https://brevis.sh/assets/og.png",
       "isPartOf": {
         "@type": "WebSite",
@@ -273,7 +273,8 @@ export BREVIS_MCP_TOKEN=...   <span class="t-c"># from the console, shown once</
       <span class="t-k">campaign</span>: {type: string, max_len: 64, required: <span class="t-n">true</span>, description: Campaign slug.}
     <span class="t-k">sql_file</span>: endpoints/clicks.sql</code></pre></div>
 <p>Tool-nya adalah <code>endpoint_&lt;api&gt;_&lt;name&gt;</code>, argumennya adalah parameter endpoint itu, dan mempublikasikan sudah cukup: tanpa restart. Endpoint tanpa blok <code>mcp:</code> tidak pernah menjadi tool.</p>
-<p>Engine memanggil API dengan satu key miliknya (<code>BREVIS_ENDPOINTS_KEY</code>), sehingga <strong>setiap agen membaca sebagai tenant dari key itu</strong>: token MCP memilih tool yang mana, tidak pernah tenant yang mana.</p>
+<p>Engine memanggil API dengan <strong>kredensial miliknya sendiri</strong>: bila <code>BREVIS_INTERNAL_TOKEN</code> diatur, engine menurunkan satu kredensial per API, dan API yang mengambil key-nya dari engine ini mengenalinya lewat daftar yang sudah disinkronkannya. Tidak ada yang membuat key untuk engine. <code>BREVIS_ENDPOINTS_KEY</code> tetap diutamakan bila diatur, untuk API yang key-nya bukan dari engine ini.</p>
+<p>Satu kredensial, sehingga <strong>setiap agen membaca sebagai satu tenant</strong>: token MCP memilih tool yang mana, tidak pernah tenant yang mana. <code>BREVIS_ENDPOINTS_TENANT</code> menentukannya; tanpa itu, hanya endpoint yang dideklarasikan <code>tenant: none</code> yang menjadi tool.</p>
 <h2 id="runs-and-schedules">Run dan jadwal<a class="anchor" href="#runs-and-schedules" aria-label="link">#</a></h2>
 <p><code>trigger_workflow</code>, <code>cancel_run</code>, <code>pause_workflow</code>, dan <code>resume_workflow</code> adalah rute di balik tombol-tombol console, beserta penolakannya: parameter yang tidak diterima workflow, slot di luar cron, workflow tanpa jadwal.</p>
 <ul><li><strong>Jeda dan lanjutkan menyebut state yang diinginkannya.</strong> Menjeda dua kali menjeda sekali; tidak satu pun pernah membalik.</li><li><strong>Siapa yang melakukannya dicatat</strong> sebagai <code>mcp:&lt;token name&gt;</code>: pada run, di samping pemicunya, dan di feed ringkasan.</li><li><strong>Klien diberi tahu apa risiko masing-masing.</strong> <code>cancel_run</code> ditandai destruktif, sehingga klien yang bertanya dulu kepada seseorang akan bertanya sebelum menjalankannya.</li></ul>
@@ -301,7 +302,11 @@ export BREVIS_MCP_TOKEN=...   <span class="t-c"># from the console, shown once</
         <span class="t-k">properties</span>:
           <span class="t-k">name</span>: {type: string}</code></pre></div>
 <p>Tool-nya adalah <code>ingest_&lt;gateway&gt;_&lt;stream&gt;</code>. Engine menahan setiap event pada <code>input_schema</code> sebelum ia berangkat, lalu mem-post-nya ke stream seperti yang dilakukan producer mana pun: identitas, buffer, dan dead letter yang sama.</p>
-<p>Engine hanya mem-post ke gateway yang didaftarkan operator di <code>BREVIS_GATEWAY_URLS</code>, dengan <code>BREVIS_GATEWAY_KEY</code>. Ia tidak pernah mengikuti alamat yang dibawa sebuah manifest.</p>
+<p>Engine hanya mem-post ke gateway yang didaftarkan operator di <code>BREVIS_GATEWAY_URLS</code>, dengan kredensial miliknya sendiri, seperti pada endpoint (<code>BREVIS_GATEWAY_KEY</code> tetap diutamakan bila diatur). Ia tidak pernah mengikuti alamat yang dibawa sebuah manifest.</p>
+<h2 id="is-it-a-tool">Apakah ini sebuah tool?<a class="anchor" href="#is-it-a-tool" aria-label="link">#</a></h2>
+<p>Blok <code>mcp:</code> meminta; tidak menjamin. Halaman endpoint dan halaman stream di konsol menyebutkan keadaan masing-masing: nama tool dan scope yang menjangkaunya, atau mengapa tool itu tidak terdaftar. <code>get_endpoint</code> dan <code>get_stream</code> menjawab hal yang sama di bawah <code>mcp</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>alasan</th><th>artinya</th><th>yang perlu dilakukan</th></tr></thead><tbody><tr><td><code>mcp_off</code></td><td>engine tidak punya <code>mcp.yml</code></td><td>atur <code>BREVIS_MCP_FILE</code></td></tr><tr><td><code>group_off</code></td><td>file membiarkan <code>endpoints</code> atau <code>ingest</code> mati</td><td>nyalakan grupnya</td></tr><tr><td><code>not_callable</code></td><td>engine tidak punya alamat untuk API atau gateway</td><td>daftarkan di <code>BREVIS_ENDPOINTS_URLS</code> atau <code>BREVIS_GATEWAY_URLS</code></td></tr><tr><td><code>tenant_unset</code></td><td>endpoint-nya <code>tenant: key</code> dan tidak ada tenant yang ditentukan untuk engine</td><td>atur <code>BREVIS_ENDPOINTS_TENANT</code></td></tr><tr><td><code>name_taken</code></td><td>tool lain sudah memakai nama itu</td><td>ganti nama salah satunya</td></tr><tr><td><code>name_too_long</code></td><td>namanya lebih dari 64 karakter</td><td>pendekkan nama API atau endpoint</td></tr><tr><td><code>refused</code></td><td>tool-nya salah bentuk; halaman menampilkan kata-kata engine</td><td>perbaiki yang disebutkannya</td></tr></tbody></table></div>
+<p>Panggilan yang menjawab <code>401</code> dengan <code>"code": "engine_key_refused"</code> berarti API atau gateway menolak kredensial <strong>milik engine</strong>, bukan token agen: layanan itu belum menyinkronkan daftar key-nya (hingga 30 detik setelah mulai), atau key-nya bukan dari engine ini.</p>
 <h2 id="what-is-recorded">Apa yang dicatat<a class="anchor" href="#what-is-recorded" aria-label="link">#</a></h2>
 <p>Setiap panggilan tool adalah satu baris log (<code>mcp call</code>) dengan token, tool, hasil, waktu yang dibutuhkan, dan <strong>nama</strong> argumennya. Nilai tidak dicatat di log, kecuali statement dari <code>sql_query</code>.</p>
 <p>Request dihitung per token pada <code>/metrics</code> milik engine, sehingga halaman sebuah token di console menampilkan trafiknya seperti halaman token gateway.</p>
@@ -318,7 +323,7 @@ export BREVIS_MCP_TOKEN=...   <span class="t-c"># from the console, shown once</
 
     <aside class="toc" aria-label="Di halaman ini">
       <p class="toc-t">Di halaman ini</p>
-      <ul><li class="toc-2"><a href="#three-switches">Tiga sakelar</a></li><li class="toc-2"><a href="#the-groups-and-their-tools">Grup dan tool-nya</a></li><li class="toc-2"><a href="#turn-it-on">Menyalakannya</a></li><li class="toc-2"><a href="#mint-a-token">Membuat token</a></li><li class="toc-2"><a href="#connect-a-client">Menghubungkan klien</a></li><li class="toc-2"><a href="#what-a-tool-answers">Apa yang dijawab sebuah tool</a></li><li class="toc-2"><a href="#sql">SQL</a></li><li class="toc-2"><a href="#endpoints-as-tools">Endpoint sebagai tool</a></li><li class="toc-2"><a href="#runs-and-schedules">Run dan jadwal</a></li><li class="toc-2"><a href="#streams-as-tools">Stream sebagai tool</a></li><li class="toc-2"><a href="#what-is-recorded">Apa yang dicatat</a></li></ul>
+      <ul><li class="toc-2"><a href="#three-switches">Tiga sakelar</a></li><li class="toc-2"><a href="#the-groups-and-their-tools">Grup dan tool-nya</a></li><li class="toc-2"><a href="#turn-it-on">Menyalakannya</a></li><li class="toc-2"><a href="#mint-a-token">Membuat token</a></li><li class="toc-2"><a href="#connect-a-client">Menghubungkan klien</a></li><li class="toc-2"><a href="#what-a-tool-answers">Apa yang dijawab sebuah tool</a></li><li class="toc-2"><a href="#sql">SQL</a></li><li class="toc-2"><a href="#endpoints-as-tools">Endpoint sebagai tool</a></li><li class="toc-2"><a href="#runs-and-schedules">Run dan jadwal</a></li><li class="toc-2"><a href="#streams-as-tools">Stream sebagai tool</a></li><li class="toc-2"><a href="#is-it-a-tool">Apakah ini sebuah tool?</a></li><li class="toc-2"><a href="#what-is-recorded">Apa yang dicatat</a></li></ul>
     </aside>
   </main>
 </div>

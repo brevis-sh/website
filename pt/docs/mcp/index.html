@@ -23,7 +23,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="brevis.sh: open source data infrastructure in Go">
-<meta property="article:modified_time" content="2026-12-09">
+<meta property="article:modified_time" content="2026-12-10">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MCP — Documentação">
 <meta name="twitter:description" content="O engine como ferramentas para um agente: ler runs e logs, consultar dados, chamar endpoints, disparar workflows e enviar eventos, com um token com escopos.">
@@ -48,7 +48,7 @@
       "description": "O engine como ferramentas para um agente: ler runs e logs, consultar dados, chamar endpoints, disparar workflows e enviar eventos, com um token com escopos.",
       "url": "https://brevis.sh/pt/docs/mcp/",
       "inLanguage": "pt-BR",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-10",
       "image": "https://brevis.sh/assets/og.png",
       "isPartOf": {
         "@type": "WebSite",
@@ -273,7 +273,8 @@ export BREVIS_MCP_TOKEN=...   <span class="t-c"># from the console, shown once</
       <span class="t-k">campaign</span>: {type: string, max_len: 64, required: <span class="t-n">true</span>, description: Campaign slug.}
     <span class="t-k">sql_file</span>: endpoints/clicks.sql</code></pre></div>
 <p>A ferramenta é <code>endpoint_&lt;api&gt;_&lt;name&gt;</code>, os argumentos dela são os parâmetros do endpoint, e publicar é tudo o que é preciso: sem reinício. Um endpoint sem bloco <code>mcp:</code> nunca é uma ferramenta.</p>
-<p>O engine chama a API com a sua única chave (<code>BREVIS_ENDPOINTS_KEY</code>), então <strong>todo agente lê como o tenant dessa chave</strong>: um token MCP escolhe quais ferramentas, nunca qual tenant.</p>
+<p>O engine chama a API com <strong>uma credencial própria</strong>: com <code>BREVIS_INTERNAL_TOKEN</code> definido, ele deriva uma por API, e uma API que recebe suas chaves deste engine a conhece pela lista que já sincroniza. Ninguém cria uma chave para o engine. <code>BREVIS_ENDPOINTS_KEY</code> ainda prevalece quando definida, para uma API cujas chaves não são deste engine.</p>
+<p>Uma credencial, então <strong>todo agente lê como um único tenant</strong>: um token MCP escolhe quais ferramentas, nunca qual tenant. <code>BREVIS_ENDPOINTS_TENANT</code> diz qual é; sem ele, só os endpoints declarados <code>tenant: none</code> são ferramentas.</p>
 <h2 id="runs-and-schedules">Runs e agendas<a class="anchor" href="#runs-and-schedules" aria-label="link">#</a></h2>
 <p><code>trigger_workflow</code>, <code>cancel_run</code>, <code>pause_workflow</code> e <code>resume_workflow</code> são as rotas por trás dos botões do console, com as recusas delas: um parâmetro que o workflow não aceita, um slot fora do cron, um workflow sem agenda.</p>
 <ul><li><strong>Pausar e retomar dizem o estado que querem.</strong> Pausar duas vezes pausa uma vez; nenhum dos dois jamais inverte.</li><li><strong>Quem fez fica registrado</strong> como <code>mcp:&lt;token name&gt;</code>: no run, ao lado do disparo dele, e no feed da visão geral.</li><li><strong>O cliente é informado do que cada uma arrisca.</strong> <code>cancel_run</code> é marcada como destrutiva, então um cliente que pergunta antes a uma pessoa pergunta antes dela.</li></ul>
@@ -301,7 +302,11 @@ export BREVIS_MCP_TOKEN=...   <span class="t-c"># from the console, shown once</
         <span class="t-k">properties</span>:
           <span class="t-k">name</span>: {type: string}</code></pre></div>
 <p>A ferramenta é <code>ingest_&lt;gateway&gt;_&lt;stream&gt;</code>. O engine confere cada evento contra o <code>input_schema</code> antes que ele saia, e então o envia ao stream como qualquer produtor faz: a mesma identidade, o mesmo buffer e a mesma fila de descarte.</p>
-<p>O engine envia apenas aos gateways que o operador listou em <code>BREVIS_GATEWAY_URLS</code>, com <code>BREVIS_GATEWAY_KEY</code>. Ele nunca segue um endereço que um manifest carrega.</p>
+<p>O engine envia apenas aos gateways que o operador listou em <code>BREVIS_GATEWAY_URLS</code>, com uma credencial própria, como nos endpoints (<code>BREVIS_GATEWAY_KEY</code> ainda prevalece quando definida). Ele nunca segue um endereço que um manifest carrega.</p>
+<h2 id="is-it-a-tool">É uma ferramenta?<a class="anchor" href="#is-it-a-tool" aria-label="link">#</a></h2>
+<p>Um bloco <code>mcp:</code> pede; não garante. A página do endpoint e a do stream no console dizem como cada um está: o nome da ferramenta e o escopo que a alcança, ou por que ela não está listada. <code>get_endpoint</code> e <code>get_stream</code> respondem o mesmo em <code>mcp</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>motivo</th><th>o que significa</th><th>o que fazer</th></tr></thead><tbody><tr><td><code>mcp_off</code></td><td>o engine não tem <code>mcp.yml</code></td><td>defina <code>BREVIS_MCP_FILE</code></td></tr><tr><td><code>group_off</code></td><td>o arquivo mantém <code>endpoints</code> ou <code>ingest</code> desligado</td><td>ligue o grupo</td></tr><tr><td><code>not_callable</code></td><td>o engine não tem endereço para a API ou o gateway</td><td>liste-o em <code>BREVIS_ENDPOINTS_URLS</code> ou <code>BREVIS_GATEWAY_URLS</code></td></tr><tr><td><code>tenant_unset</code></td><td>o endpoint é <code>tenant: key</code> e nenhum tenant foi definido para o engine</td><td>defina <code>BREVIS_ENDPOINTS_TENANT</code></td></tr><tr><td><code>name_taken</code></td><td>outra ferramenta já tem esse nome</td><td>renomeie uma delas</td></tr><tr><td><code>name_too_long</code></td><td>o nome passa de 64 caracteres</td><td>encurte o nome da API ou do endpoint</td></tr><tr><td><code>refused</code></td><td>a ferramenta está malformada; a página mostra as palavras do engine</td><td>corrija o que ela aponta</td></tr></tbody></table></div>
+<p>Uma chamada que responde <code>401</code> com <code>"code": "engine_key_refused"</code> é a API ou o gateway recusando a credencial <strong>do engine</strong>, nunca o token do agente: o serviço ainda não sincronizou a lista de chaves (até 30 segundos depois de subir), ou as chaves dele não são deste engine.</p>
 <h2 id="what-is-recorded">O que fica registrado<a class="anchor" href="#what-is-recorded" aria-label="link">#</a></h2>
 <p>Cada chamada de ferramenta é uma linha de log (<code>mcp call</code>) com o token, a ferramenta, o resultado, o tempo que levou e os <strong>nomes</strong> dos argumentos. Os valores não são registrados, exceto o statement do <code>sql_query</code>.</p>
 <p>As requisições são contadas por token no <code>/metrics</code> do engine, então a página de um token no console mostra o tráfego dele como a de um token de gateway.</p>
@@ -318,7 +323,7 @@ export BREVIS_MCP_TOKEN=...   <span class="t-c"># from the console, shown once</
 
     <aside class="toc" aria-label="Nesta página">
       <p class="toc-t">Nesta página</p>
-      <ul><li class="toc-2"><a href="#three-switches">Três interruptores</a></li><li class="toc-2"><a href="#the-groups-and-their-tools">Os grupos e suas ferramentas</a></li><li class="toc-2"><a href="#turn-it-on">Como ligar</a></li><li class="toc-2"><a href="#mint-a-token">Emita um token</a></li><li class="toc-2"><a href="#connect-a-client">Conecte um cliente</a></li><li class="toc-2"><a href="#what-a-tool-answers">O que uma ferramenta responde</a></li><li class="toc-2"><a href="#sql">SQL</a></li><li class="toc-2"><a href="#endpoints-as-tools">Endpoints como ferramentas</a></li><li class="toc-2"><a href="#runs-and-schedules">Runs e agendas</a></li><li class="toc-2"><a href="#streams-as-tools">Streams como ferramentas</a></li><li class="toc-2"><a href="#what-is-recorded">O que fica registrado</a></li></ul>
+      <ul><li class="toc-2"><a href="#three-switches">Três interruptores</a></li><li class="toc-2"><a href="#the-groups-and-their-tools">Os grupos e suas ferramentas</a></li><li class="toc-2"><a href="#turn-it-on">Como ligar</a></li><li class="toc-2"><a href="#mint-a-token">Emita um token</a></li><li class="toc-2"><a href="#connect-a-client">Conecte um cliente</a></li><li class="toc-2"><a href="#what-a-tool-answers">O que uma ferramenta responde</a></li><li class="toc-2"><a href="#sql">SQL</a></li><li class="toc-2"><a href="#endpoints-as-tools">Endpoints como ferramentas</a></li><li class="toc-2"><a href="#runs-and-schedules">Runs e agendas</a></li><li class="toc-2"><a href="#streams-as-tools">Streams como ferramentas</a></li><li class="toc-2"><a href="#is-it-a-tool">É uma ferramenta?</a></li><li class="toc-2"><a href="#what-is-recorded">O que fica registrado</a></li></ul>
     </aside>
   </main>
 </div>
