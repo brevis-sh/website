@@ -100,7 +100,8 @@
       "eco_mais_s3": "+ any S3-compatible",
       "eco_buckets": "files in a bucket",
       "u0_nome": "Zarv",
-      "u0_url": "https://www.zarv.com"
+      "u0_url": "https://www.zarv.com",
+      "sponsor_by": "Sponsored by"
     }
   },
   "es": {
@@ -204,7 +205,8 @@
       "eco_mais_s3": "+ cualquier compatible con S3",
       "eco_buckets": "archivos en un bucket",
       "u0_nome": "Zarv",
-      "u0_url": "https://www.zarv.com"
+      "u0_url": "https://www.zarv.com",
+      "sponsor_by": "Patrocinado por"
     }
   },
   "pt": {
@@ -308,7 +310,8 @@
       "eco_mais_s3": "+ qualquer compatível com S3",
       "eco_buckets": "arquivos em bucket",
       "u0_nome": "Zarv",
-      "u0_url": "https://www.zarv.com"
+      "u0_url": "https://www.zarv.com",
+      "sponsor_by": "Patrocinado pela"
     }
   },
   "fr": {
@@ -412,7 +415,8 @@
       "eco_mais_s3": "+ tout stockage compatible S3",
       "eco_buckets": "fichiers dans un bucket",
       "u0_nome": "Zarv",
-      "u0_url": "https://www.zarv.com"
+      "u0_url": "https://www.zarv.com",
+      "sponsor_by": "Sponsorisé par"
     }
   },
   "de": {
@@ -516,7 +520,8 @@
       "eco_mais_s3": "+ jeder S3-kompatible Speicher",
       "eco_buckets": "Dateien in einem Bucket",
       "u0_nome": "Zarv",
-      "u0_url": "https://www.zarv.com"
+      "u0_url": "https://www.zarv.com",
+      "sponsor_by": "Gesponsert von"
     }
   },
   "zh": {
@@ -620,7 +625,8 @@
       "eco_mais_s3": "+ 任意 S3 兼容存储",
       "eco_buckets": "bucket 中的文件",
       "u0_nome": "Zarv",
-      "u0_url": "https://www.zarv.com"
+      "u0_url": "https://www.zarv.com",
+      "sponsor_by": "赞助方"
     }
   },
   "ja": {
@@ -724,7 +730,8 @@
       "eco_mais_s3": "+ S3 互換ストレージ全般",
       "eco_buckets": "バケット内のファイル",
       "u0_nome": "Zarv",
-      "u0_url": "https://www.zarv.com"
+      "u0_url": "https://www.zarv.com",
+      "sponsor_by": "スポンサー"
     }
   },
   "ru": {
@@ -828,7 +835,8 @@
       "eco_mais_s3": "+ любой S3-совместимый",
       "eco_buckets": "файлы в бакете",
       "u0_nome": "Zarv",
-      "u0_url": "https://www.zarv.com"
+      "u0_url": "https://www.zarv.com",
+      "sponsor_by": "При поддержке"
     }
   },
   "ko": {
@@ -932,7 +940,8 @@
       "eco_mais_s3": "+ S3 호환 스토리지 전반",
       "eco_buckets": "버킷의 파일",
       "u0_nome": "Zarv",
-      "u0_url": "https://www.zarv.com"
+      "u0_url": "https://www.zarv.com",
+      "sponsor_by": "후원"
     }
   },
   "hi": {
@@ -1036,7 +1045,8 @@
       "eco_mais_s3": "+ कोई भी S3-संगत",
       "eco_buckets": "bucket में फ़ाइलें",
       "u0_nome": "Zarv",
-      "u0_url": "https://www.zarv.com"
+      "u0_url": "https://www.zarv.com",
+      "sponsor_by": "प्रायोजक"
     }
   },
   "id": {
@@ -1140,7 +1150,8 @@
       "eco_mais_s3": "+ yang kompatibel S3",
       "eco_buckets": "file di bucket",
       "u0_nome": "Zarv",
-      "u0_url": "https://www.zarv.com"
+      "u0_url": "https://www.zarv.com",
+      "sponsor_by": "Disponsori oleh"
     }
   }
 }

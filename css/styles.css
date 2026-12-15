@@ -73,6 +73,19 @@
   --brand-rabbitmq: #ff6600;
   --brand-sqs: #e7157b;
 
+  /* Zarv, the sponsor (zarv.com/en-us/brand): Eminence and Ink are its hexes.
+     Eminence is 1.8:1 on --bg, so it is ground and edge, never text.
+     --zarv-light is Eminence's hue and saturation lightened to .71, so it
+     reads: 7.9:1 on Ink, 7.1:1 on --bg, 6.5:1 on the wash over --bg (worst). */
+  --zarv-eminence: #5d2a7c;
+  --zarv-ink: #06060f;
+  --zarv-light: #be91da;
+  /* Ground under the sponsor pill and cards. Worst text on it: --text-dim
+     7.1:1, --olive 4.6:1. */
+  --zarv-wash: rgba(93, 42, 124, 0.22);
+  /* Decoration, like --lime-edge: focus stays the global lime outline. */
+  --zarv-edge: rgba(190, 145, 218, 0.35);
+
   --line: #38412b;
   --line-soft: #262d1d;
   --line-strong: #7d8e50;
@@ -787,6 +800,39 @@ a.chip:focus-visible .ico {
 .hero .lead strong {
   color: var(--lime);
   font-weight: 600;
+}
+
+/* The sponsor line under the CTAs: a quiet label, then Zarv's mark at full
+   strength (white, 15.5:1 on --bg). Label --text-dim on the wash: 7.1:1. */
+.hero-sponsor {
+  margin: 1.5rem 0 0;
+}
+
+.hero-sponsor a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--zarv-edge);
+  border-radius: 999px;
+  background: var(--zarv-wash);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.04em;
+  color: var(--text-dim);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.hero-sponsor a:hover,
+.hero-sponsor a:focus-visible {
+  border-color: var(--zarv-light);
+  color: var(--text);
+}
+
+.hero-sponsor img {
+  display: block;
+  width: 90px;
+  height: 18px;
 }
 
 /* No celular a hero aperta o respiro: o selo cabe ao lado do gopher, e o
