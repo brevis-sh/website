@@ -17,6 +17,7 @@ brevis.sh/brevis/examples/12-postgres
 brevis.sh/brevis/examples/13-pubsub
 brevis.sh/brevis/examples/14-polars/extract
 brevis.sh/brevis/examples/14-polars/load
+brevis.sh/brevis/examples/15-iceberg
 brevis.sh/brevis/examples/cluster/goapp
 brevis.sh/brevis/examples/full-pipeline/pipeline
 brevis.sh/brevis/examples/full-pipeline/pipeline/cmd/pipeline
@@ -73,6 +74,7 @@ brevis.sh/brevis/internal/updates
 brevis.sh/brevis/migrations
 brevis.sh/brevis/sdk
 brevis.sh/brevis/sdk/context
+brevis.sh/brevis/sdk/duck
 brevis.sh/brevis/sdk/extract
 brevis.sh/brevis/sdk/from
 brevis.sh/brevis/sdk/from/mysql
