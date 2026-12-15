@@ -1649,6 +1649,76 @@ a.chip:focus-visible .ico {
   max-width: 46ch;
 }
 
+/* ----------------------------------------------------------- sponsor ---- */
+
+/* The one section in Zarv's colors: Ink as the ground, an Eminence glow from
+   the top. Text on Ink: --text 17.3:1, --text-dim 8.6:1, --zarv-light 7.9:1;
+   on the cards (wash over Ink, #190e27): --text 15.9:1, --text-dim 7.9:1. */
+.sponsor {
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 0%, var(--zarv-wash), transparent 70%),
+    var(--zarv-ink);
+  border-top-color: var(--zarv-edge);
+}
+
+.sponsor-mark {
+  display: block;
+  width: 160px;
+  height: 32px;
+  margin: 0 auto 2rem;
+}
+
+.sponsor .eyebrow {
+  color: var(--zarv-light);
+}
+
+.sponsor .eyebrow::before {
+  color: var(--zarv-eminence);
+}
+
+.sponsor-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.sponsor-fact {
+  background: var(--zarv-wash);
+  border-color: var(--zarv-edge);
+  border-top: 2px solid var(--zarv-light);
+}
+
+.sponsor-fact h3 {
+  margin: 0 0 0.5rem;
+  font-size: var(--fs-lg);
+  color: var(--text);
+}
+
+.sponsor-fact p {
+  margin: 0;
+  line-height: 1.65;
+  color: var(--text-dim);
+}
+
+.sponsor-link {
+  margin: clamp(2rem, 4vw, 3rem) 0 0;
+  text-align: center;
+}
+
+.sponsor .text-link {
+  color: var(--zarv-light);
+}
+
+@media (max-width: 640px) {
+  .sponsor-facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* ---------------------------------------------------------- quem usa ---- */
 
 /* Uma faixa, como a "trusted by" do Databend: um rótulo pequeno e as marcas
