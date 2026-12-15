@@ -100,7 +100,17 @@
       "eco_mais_s3": "+ any S3-compatible",
       "eco_buckets": "files in a bucket",
       "u0_nome": "Zarv",
-      "u0_url": "https://www.zarv.com"
+      "u0_url": "https://www.zarv.com",
+      "sponsor_by": "Sponsored by",
+      "sponsor_eyebrow": "sponsor",
+      "sponsor_title": "Zarv sponsors brevis.sh.",
+      "sponsor_lead": "Zarv is risk infrastructure for real-time decisions: insurers and lenders use it from identity checks to claims.",
+      "sponsor_label": "What Zarv does for brevis.sh",
+      "sponsor_fact1_t": "Sponsor",
+      "sponsor_fact1_d": "Zarv sponsors the project. The code stays open source, under MIT.",
+      "sponsor_fact2_t": "In production",
+      "sponsor_fact2_d": "Zarv runs brevis.sh on its own data platform.",
+      "sponsor_link": "Visit zarv.com"
     }
   },
   "es": {
@@ -204,7 +214,17 @@
       "eco_mais_s3": "+ cualquier compatible con S3",
       "eco_buckets": "archivos en un bucket",
       "u0_nome": "Zarv",
-      "u0_url": "https://www.zarv.com"
+      "u0_url": "https://www.zarv.com",
+      "sponsor_by": "Patrocinado por",
+      "sponsor_eyebrow": "patrocinador",
+      "sponsor_title": "Zarv patrocina brevis.sh.",
+      "sponsor_lead": "Zarv es infraestructura de riesgo para decisiones en tiempo real: aseguradoras y entidades de crédito la usan desde la verificación de identidad hasta los siniestros.",
+      "sponsor_label": "Lo que Zarv hace por brevis.sh",
+      "sponsor_fact1_t": "Patrocinador",
+      "sponsor_fact1_d": "Zarv patrocina el proyecto. El código sigue siendo de código abierto, bajo MIT.",
+      "sponsor_fact2_t": "En producción",
+      "sponsor_fact2_d": "Zarv ejecuta brevis.sh en su propia plataforma de datos.",
+      "sponsor_link": "Visitar zarv.com"
     }
   },
   "pt": {
@@ -308,7 +328,17 @@
       "eco_mais_s3": "+ qualquer compatível com S3",
       "eco_buckets": "arquivos em bucket",
       "u0_nome": "Zarv",
-      "u0_url": "https://www.zarv.com"
+      "u0_url": "https://www.zarv.com",
+      "sponsor_by": "Patrocinado pela",
+      "sponsor_eyebrow": "patrocínio",
+      "sponsor_title": "A Zarv patrocina o brevis.sh.",
+      "sponsor_lead": "A Zarv é infraestrutura de risco para decisões em tempo real: seguradoras e financeiras a usam da verificação de identidade ao sinistro.",
+      "sponsor_label": "O que a Zarv faz pelo brevis.sh",
+      "sponsor_fact1_t": "Patrocinadora",
+      "sponsor_fact1_d": "A Zarv patrocina o projeto. O código continua open source, sob a licença MIT.",
+      "sponsor_fact2_t": "Em produção",
+      "sponsor_fact2_d": "A Zarv roda o brevis.sh na própria plataforma de dados.",
+      "sponsor_link": "Visitar zarv.com"
     }
   },
   "fr": {
@@ -412,7 +442,17 @@
       "eco_mais_s3": "+ tout stockage compatible S3",
       "eco_buckets": "fichiers dans un bucket",
       "u0_nome": "Zarv",
-      "u0_url": "https://www.zarv.com"
+      "u0_url": "https://www.zarv.com",
+      "sponsor_by": "Sponsorisé par",
+      "sponsor_eyebrow": "sponsor",
+      "sponsor_title": "Zarv sponsorise brevis.sh.",
+      "sponsor_lead": "Zarv est une infrastructure de risque pour les décisions en temps réel : assureurs et prêteurs l'utilisent de la vérification d'identité jusqu'aux sinistres.",
+      "sponsor_label": "Ce que Zarv fait pour brevis.sh",
+      "sponsor_fact1_t": "Sponsor",
+      "sponsor_fact1_d": "Zarv sponsorise le projet. Le code reste open source, sous licence MIT.",
+      "sponsor_fact2_t": "En production",
+      "sponsor_fact2_d": "Zarv fait tourner brevis.sh sur sa propre plateforme de données.",
+      "sponsor_link": "Visiter zarv.com"
     }
   },
   "de": {
@@ -516,7 +556,17 @@
       "eco_mais_s3": "+ jeder S3-kompatible Speicher",
       "eco_buckets": "Dateien in einem Bucket",
       "u0_nome": "Zarv",
-      "u0_url": "https://www.zarv.com"
+      "u0_url": "https://www.zarv.com",
+      "sponsor_by": "Gesponsert von",
+      "sponsor_eyebrow": "Sponsor",
+      "sponsor_title": "Zarv sponsert brevis.sh.",
+      "sponsor_lead": "Zarv ist Risikoinfrastruktur für Entscheidungen in Echtzeit: Versicherer und Kreditgeber nutzen sie von der Identitätsprüfung bis zur Schadenregulierung.",
+      "sponsor_label": "Was Zarv für brevis.sh tut",
+      "sponsor_fact1_t": "Sponsor",
+      "sponsor_fact1_d": "Zarv sponsert das Projekt. Der Code bleibt Open Source, unter MIT-Lizenz.",
+      "sponsor_fact2_t": "Im Produktivbetrieb",
+      "sponsor_fact2_d": "Zarv betreibt brevis.sh auf der eigenen Datenplattform.",
+      "sponsor_link": "zarv.com besuchen"
     }
   },
   "zh": {
@@ -620,7 +670,17 @@
       "eco_mais_s3": "+ 任意 S3 兼容存储",
       "eco_buckets": "bucket 中的文件",
       "u0_nome": "Zarv",
-      "u0_url": "https://www.zarv.com"
+      "u0_url": "https://www.zarv.com",
+      "sponsor_by": "赞助方",
+      "sponsor_eyebrow": "赞助",
+      "sponsor_title": "Zarv 赞助 brevis.sh。",
+      "sponsor_lead": "Zarv 是面向实时决策的风险基础设施：保险公司和放贷机构用它完成从身份核验到理赔的全过程。",
+      "sponsor_label": "Zarv 为 brevis.sh 做了什么",
+      "sponsor_fact1_t": "赞助方",
+      "sponsor_fact1_d": "Zarv 赞助本项目。代码依然开源，采用 MIT 许可证。",
+      "sponsor_fact2_t": "在生产环境运行",
+      "sponsor_fact2_d": "Zarv 在自己的数据平台上运行 brevis.sh。",
+      "sponsor_link": "访问 zarv.com"
     }
   },
   "ja": {
@@ -724,7 +784,17 @@
       "eco_mais_s3": "+ S3 互換ストレージ全般",
       "eco_buckets": "バケット内のファイル",
       "u0_nome": "Zarv",
-      "u0_url": "https://www.zarv.com"
+      "u0_url": "https://www.zarv.com",
+      "sponsor_by": "スポンサー",
+      "sponsor_eyebrow": "スポンサー",
+      "sponsor_title": "brevis.sh のスポンサーは Zarv です。",
+      "sponsor_lead": "Zarv はリアルタイムの意思決定のためのリスクインフラです。保険会社や金融機関が、本人確認から保険金請求まで活用しています。",
+      "sponsor_label": "Zarv が brevis.sh のためにしていること",
+      "sponsor_fact1_t": "スポンサー",
+      "sponsor_fact1_d": "Zarv がこのプロジェクトを支援しています。コードはオープンソースのまま、MIT ライセンスです。",
+      "sponsor_fact2_t": "本番で稼働",
+      "sponsor_fact2_d": "Zarv は自社のデータ基盤で brevis.sh を稼働させています。",
+      "sponsor_link": "zarv.com を見る"
     }
   },
   "ru": {
@@ -828,7 +898,17 @@
       "eco_mais_s3": "+ любой S3-совместимый",
       "eco_buckets": "файлы в бакете",
       "u0_nome": "Zarv",
-      "u0_url": "https://www.zarv.com"
+      "u0_url": "https://www.zarv.com",
+      "sponsor_by": "При поддержке",
+      "sponsor_eyebrow": "спонсор",
+      "sponsor_title": "Спонсор brevis.sh — Zarv.",
+      "sponsor_lead": "Zarv — инфраструктура управления рисками для решений в реальном времени: страховые компании и кредиторы используют её от проверки личности до урегулирования убытков.",
+      "sponsor_label": "Что Zarv делает для brevis.sh",
+      "sponsor_fact1_t": "Спонсор",
+      "sponsor_fact1_d": "Zarv спонсирует проект. Код остаётся open source, под лицензией MIT.",
+      "sponsor_fact2_t": "В продакшене",
+      "sponsor_fact2_d": "Zarv использует brevis.sh на собственной платформе данных.",
+      "sponsor_link": "Перейти на zarv.com"
     }
   },
   "ko": {
@@ -932,7 +1012,17 @@
       "eco_mais_s3": "+ S3 호환 스토리지 전반",
       "eco_buckets": "버킷의 파일",
       "u0_nome": "Zarv",
-      "u0_url": "https://www.zarv.com"
+      "u0_url": "https://www.zarv.com",
+      "sponsor_by": "후원",
+      "sponsor_eyebrow": "후원",
+      "sponsor_title": "Zarv가 brevis.sh를 후원합니다.",
+      "sponsor_lead": "Zarv는 실시간 의사결정을 위한 리스크 인프라입니다. 보험사와 금융기관이 신원 확인부터 보험금 청구까지 Zarv를 사용합니다.",
+      "sponsor_label": "Zarv가 brevis.sh를 위해 하는 일",
+      "sponsor_fact1_t": "후원사",
+      "sponsor_fact1_d": "Zarv가 프로젝트를 후원합니다. 코드는 MIT 라이선스의 오픈 소스로 유지됩니다.",
+      "sponsor_fact2_t": "프로덕션 운영",
+      "sponsor_fact2_d": "Zarv는 자체 데이터 플랫폼에서 brevis.sh를 운영합니다.",
+      "sponsor_link": "zarv.com 방문하기"
     }
   },
   "hi": {
@@ -1036,7 +1126,17 @@
       "eco_mais_s3": "+ कोई भी S3-संगत",
       "eco_buckets": "bucket में फ़ाइलें",
       "u0_nome": "Zarv",
-      "u0_url": "https://www.zarv.com"
+      "u0_url": "https://www.zarv.com",
+      "sponsor_by": "प्रायोजक",
+      "sponsor_eyebrow": "प्रायोजक",
+      "sponsor_title": "brevis.sh को Zarv प्रायोजित करता है।",
+      "sponsor_lead": "Zarv रियल-टाइम फ़ैसलों के लिए रिस्क इन्फ्रास्ट्रक्चर है: बीमा कंपनियाँ और ऋणदाता पहचान सत्यापन से लेकर क्लेम तक इसका उपयोग करते हैं।",
+      "sponsor_label": "Zarv brevis.sh के लिए क्या करता है",
+      "sponsor_fact1_t": "प्रायोजक",
+      "sponsor_fact1_d": "Zarv इस प्रोजेक्ट को प्रायोजित करता है। कोड ओपन सोर्स ही रहता है, MIT लाइसेंस के तहत।",
+      "sponsor_fact2_t": "प्रोडक्शन में",
+      "sponsor_fact2_d": "Zarv अपने डेटा प्लेटफ़ॉर्म पर brevis.sh चलाता है।",
+      "sponsor_link": "zarv.com पर जाएँ"
     }
   },
   "id": {
@@ -1140,7 +1240,17 @@
       "eco_mais_s3": "+ yang kompatibel S3",
       "eco_buckets": "file di bucket",
       "u0_nome": "Zarv",
-      "u0_url": "https://www.zarv.com"
+      "u0_url": "https://www.zarv.com",
+      "sponsor_by": "Disponsori oleh",
+      "sponsor_eyebrow": "sponsor",
+      "sponsor_title": "Zarv mensponsori brevis.sh.",
+      "sponsor_lead": "Zarv adalah infrastruktur risiko untuk keputusan real-time: perusahaan asuransi dan pemberi pinjaman memakainya dari verifikasi identitas hingga klaim.",
+      "sponsor_label": "Apa yang Zarv lakukan untuk brevis.sh",
+      "sponsor_fact1_t": "Sponsor",
+      "sponsor_fact1_d": "Zarv mensponsori proyek ini. Kodenya tetap open source, dengan lisensi MIT.",
+      "sponsor_fact2_t": "Di produksi",
+      "sponsor_fact2_d": "Zarv menjalankan brevis.sh di platform datanya sendiri.",
+      "sponsor_link": "Kunjungi zarv.com"
     }
   }
 }
