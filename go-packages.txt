@@ -117,6 +117,8 @@ brevis.sh/brevis/sql/internal/refs
 brevis.sh/brevis/sql/internal/run
 brevis.sh/brevis/sql/internal/serve
 brevis.sh/brevis/sql/internal/sqltok
+brevis.sh/brevis/sql/lake
+brevis.sh/brevis/sql/lake/cmd/brevis-sql-lake
 brevis.sh/brevis/web/assets
 brevis.sh/brevis/web/components
 brevis.sh/brevis/web/i18n
